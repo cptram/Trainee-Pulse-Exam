@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta property="og:title" content="RAM Space Industries — Academy"/>
+<meta property="og:description" content="Second Fleet Academy Exam — Login Required"/>
+<title>RAM Space Industries — PULSE Division Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:#04070f;--bg2:#060c18;--bg3:#091220;
+    --div:#60c8ff;--div-d:rgba(96,200,255,0.12);
+    --cyan:#00c8ff;--amber:#c8960a;--red:#e84040;--green:#1fc8a0;
+    --white:#e8f4ff;--text2:#8ab8d8;--text3:#4a7aaa;--text4:#2a4a6a;
+    --mono:"Share Tech Mono","Courier New",monospace;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;
+    --border:rgba(0,200,255,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--white);font-family:var(--mono);min-height:100vh;
+    background-image:linear-gradient(rgba(0,180,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.03) 1px,transparent 1px);
+    background-size:50px 50px;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,7,15,0.97);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:58px;}
+  .nav-logo{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:0.15em;color:var(--white);text-transform:uppercase;}
+  .nav-logo span{color:var(--div);}
+  .nav-tag{font-size:9px;letter-spacing:0.2em;color:var(--div);border:1px solid var(--div);opacity:0.7;padding:3px 10px;text-transform:uppercase;}
+  .container{max-width:860px;margin:0 auto;padding:100px 40px 80px;}
+  .exam-header{border-bottom:1px solid var(--border);padding-bottom:32px;margin-bottom:40px;}
+  .exam-tag{font-size:10px;letter-spacing:0.25em;color:var(--div);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+  .exam-tag::before{content:"";display:block;width:24px;height:1px;background:var(--div);}
+  .exam-title{font-family:var(--display);font-size:clamp(36px,6vw,64px);font-weight:700;text-transform:uppercase;line-height:0.95;margin-bottom:16px;}
+  .exam-title em{font-style:normal;color:var(--div);}
+  .exam-sub{font-size:13px;color:var(--text2);line-height:1.8;max-width:600px;}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:40px;}
+  .info-card{background:var(--bg2);border:1px solid var(--border);padding:18px;}
+  .info-label{font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
+  .info-value{font-family:var(--display);font-size:24px;font-weight:700;color:var(--div);}
+  #gate{background:var(--bg2);border:1px solid var(--border);padding:40px;margin-bottom:40px;}
+  .gate-title{font-family:var(--display);font-size:28px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+  .gate-sub{font-size:12px;color:var(--text2);margin-bottom:24px;}
+  .inp{width:100%;background:rgba(0,200,255,0.04);border:1px solid var(--border);color:var(--white);
+    font-family:var(--mono);font-size:13px;padding:12px 16px;outline:none;transition:border-color 0.2s;}
+  .inp:focus{border-color:var(--div);}
+  .inp::placeholder{color:var(--text4);}
+  .btn-start{width:100%;margin-top:14px;background:var(--div);color:var(--bg);border:none;
+    font-family:var(--mono);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;padding:14px;cursor:pointer;font-weight:700;}
+  .btn-start:disabled{background:var(--text4);cursor:not-allowed;}
+  #progress-wrap{display:none;margin-bottom:32px;}
+  .progress-label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:0.15em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
+  .progress-track{height:2px;background:var(--bg3);}
+  .progress-fill{height:100%;background:var(--div);transition:width 0.4s ease;width:0%;}
+  #exam{display:none;}
+  .question-block{background:var(--bg2);border:1px solid var(--border);padding:32px;margin-bottom:4px;display:none;}
+  .question-block.active{display:block;}
+  .q-number{font-size:9px;letter-spacing:0.25em;color:var(--text3);text-transform:uppercase;margin-bottom:12px;}
+  .q-type-tag{display:inline-block;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;padding:2px 8px;margin-bottom:16px;border:1px solid;}
+  .q-type-tag.mc{color:var(--div);border-color:var(--div);opacity:0.8;}
+  .q-type-tag.gk{color:var(--amber);border-color:var(--amber);opacity:0.8;}
+  .q-type-tag.sc{color:var(--cyan);border-color:var(--cyan);opacity:0.8;}
+  .q-text{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.3;margin-bottom:24px;color:var(--white);}
+  .q-scenario{background:var(--bg3);border-left:2px solid var(--cyan);padding:14px 16px;font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:20px;}
+  .options{display:flex;flex-direction:column;gap:6px;}
+  .option{display:flex;align-items:center;gap:14px;background:var(--bg3);border:1px solid var(--text4);padding:14px 16px;cursor:pointer;transition:all 0.15s;}
+  .option:hover,.option.selected{border-color:var(--div);background:var(--div-d);}
+  .option-letter{font-size:11px;letter-spacing:0.15em;color:var(--text3);min-width:20px;}
+  .option.selected .option-letter{color:var(--div);}
+  .option-text{font-size:13px;line-height:1.6;color:var(--text2);}
+  .option.selected .option-text{color:var(--white);}
+  .scenario-textarea{width:100%;background:rgba(0,200,255,0.04);border:1px solid var(--border);color:var(--white);
+    font-family:var(--mono);font-size:13px;padding:14px 16px;outline:none;resize:vertical;min-height:140px;line-height:1.8;}
+  .scenario-textarea:focus{border-color:var(--div);}
+  .char-count{font-size:10px;color:var(--text3);text-align:right;margin-top:6px;}
+  .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border);}
+  .btn-nav{background:transparent;color:var(--text3);border:1px solid var(--text4);font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:10px 24px;cursor:pointer;}
+  .btn-nav:hover{border-color:var(--div);color:var(--div);}
+  .btn-nav:disabled{opacity:0.3;cursor:not-allowed;}
+  .btn-next{background:var(--div);color:var(--bg);border:none;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:10px 28px;cursor:pointer;font-weight:700;}
+  .btn-next:disabled{background:var(--text4);cursor:not-allowed;}
+  .q-counter{font-size:10px;color:var(--text3);letter-spacing:0.1em;}
+  #review{display:none;}
+  .review-header{background:var(--bg2);border:1px solid var(--border);padding:32px;margin-bottom:4px;}
+  .review-title{font-family:var(--display);font-size:36px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+  .review-sub{font-size:13px;color:var(--text2);line-height:1.8;}
+  .review-item{background:var(--bg2);border:1px solid var(--border);padding:24px;margin-bottom:4px;}
+  .review-q{font-size:11px;color:var(--text3);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;}
+  .review-question{font-size:15px;color:var(--white);margin-bottom:10px;line-height:1.5;}
+  .review-answer{font-size:13px;color:var(--div);padding:10px 14px;background:var(--div-d);border-left:2px solid var(--div);}
+  .review-answer.sc-ans{color:var(--cyan);background:rgba(0,200,255,0.08);border-left-color:var(--cyan);}
+  .btn-submit{width:100%;background:var(--amber);color:var(--bg);border:none;font-family:var(--mono);font-size:13px;letter-spacing:0.15em;text-transform:uppercase;padding:16px;cursor:pointer;font-weight:700;margin-top:4px;}
+  .btn-submit:disabled{background:var(--text4);cursor:not-allowed;}
+  #submitted{display:none;}
+  .submitted-box{background:var(--bg2);border:1px solid rgba(31,200,160,0.3);padding:48px 40px;text-align:center;}
+  .submitted-icon{font-size:48px;margin-bottom:20px;display:block;}
+  .submitted-title{font-family:var(--display);font-size:40px;font-weight:700;text-transform:uppercase;color:var(--green);margin-bottom:12px;}
+  .submitted-sub{font-size:14px;color:var(--text2);line-height:1.8;max-width:500px;margin:0 auto;}
+  .admin-title{font-family:var(--display);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+  .admin-sub{font-size:12px;color:var(--text3);margin-bottom:24px;}
+  .btn-admin-login{background:var(--red);color:var(--white);border:none;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer;}
+  .submission-card{background:var(--bg2);border:1px solid var(--border);padding:22px;margin-bottom:4px;transition:opacity 0.4s;}
+  .sub-callsign{font-family:var(--display);font-size:20px;font-weight:700;text-transform:uppercase;}
+  .sub-date{font-size:10px;color:var(--text3);letter-spacing:0.1em;}
+  .pass{color:var(--green);} .review-score{color:var(--amber);}
+  .correct{color:var(--green);} .wrong{color:var(--red);} .scenario-ans{color:var(--amber);font-style:italic;}
+  .btn-promote{background:var(--green);color:var(--bg);border:none;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:6px 16px;cursor:pointer;margin-top:12px;}
+  footer{margin-top:80px;padding:32px 40px;border-top:1px solid var(--border);font-size:10px;color:var(--text4);letter-spacing:0.15em;text-transform:uppercase;text-align:center;}
+  @media(max-width:600px){.container{padding:90px 20px 60px;}nav{padding:0 20px;}.info-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">RAM<span> Space Industries</span></div>
+  <div class="nav-tag">⬡ PULSE Division Exam</div>
+</nav>
+<div class="container">
+  <div class="exam-header">
+    <div class="exam-tag">Second Fleet Academy — PULSE Division</div>
+    <h1 class="exam-title">Recruit <em>→</em> Trainee<br><em>PULSE</em> Exam</h1>
+    <p class="exam-sub">This exam tests your knowledge of PULSE division medical procedures, in-game drug mechanics, and org protocols. Complete all questions honestly. Submitted to the Admiral for review.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-label">Questions</div><div class="info-value">12</div></div>
+    <div class="info-card"><div class="info-label">Division</div><div class="info-value" style="font-size:18px;">PULSE</div></div>
+    <div class="info-card"><div class="info-label">Log Number</div><div class="info-value" style="font-size:13px;color:var(--amber);">RHL-ACM-2956-PLS</div></div>
+  </div>
+  <div id="gate">
+    <div class="gate-title">Enter Your Callsign</div>
+    <div class="gate-sub">Your answers will be submitted under your callsign. Make sure it matches exactly.</div>
+    <input class="inp" id="cs-inp" placeholder="Enter callsign..." maxlength="30" oninput="this.value=this.value.toUpperCase();checkCS()"/>
+    <button class="btn-start" id="btn-start" onclick="startExam()" disabled>Begin PULSE Examination &#8594;</button>
+  </div>
+  <div id="progress-wrap">
+    <div class="progress-label"><span id="prog-lbl">Question 1 of 12</span><span id="prog-pct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+  <div id="exam"></div>
+  <div id="review"></div>
+  <div id="submitted">
+    <div class="submitted-box">
+      <span class="submitted-icon">&#11041;</span>
+      <div class="submitted-title">Exam Submitted</div>
+      <p class="submitted-sub">Your PULSE division exam has been submitted to the Admiral for review. You will be notified via Discord. Stand by, Recruit.</p>
+      <div style="margin-top:20px;font-size:11px;color:var(--text3);letter-spacing:0.15em;" id="sub-id"></div>
+    </div>
+  </div>
+  <div id="admin-wrap"></div>
+</div>
+<footer>RAM Space Industries &#xB7; Second Fleet Academy &#xB7; RHL-ACM-2956-PLS &#xB7; Founded in the Verse</footer>
+<script>
+const FS='https://firestore.googleapis.com/v1/projects/ramsorg-e0c22/databases/(default)/documents';
+async function fsAdd(col,data){const r=await fetch(FS+'/'+col,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:toFS(data)})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'fail');return j.name.split('/').pop();}
+async function fsGet(col){const r=await fetch(FS+'/'+col+'?pageSize=100');const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'fail');return(j.documents||[]).map(d=>({id:d.name.split('/').pop(),...fromFS(d.fields)}));}
+async function fsPatch(col,id,data){const keys=Object.keys(data);const url=FS+'/'+col+'/'+id+'?'+keys.map(k=>'updateMask.fieldPaths='+k).join('&');const r=await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:toFS(data)})});return r.ok;}
+function toFS(o){const f={};for(const[k,v]of Object.entries(o))f[k]=toFSV(v);return f;}
+function toFSV(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(typeof v==='string')return{stringValue:v};if(Array.isArray(v))return{arrayValue:{values:v.map(toFSV)}};if(typeof v==='object')return{mapValue:{fields:toFS(v)}};return{stringValue:String(v)};}
+function fromFS(f){if(!f)return{};const o={};for(const[k,v]of Object.entries(f))o[k]=fromFSV(v);return o;}
+function fromFSV(v){if('nullValue'in v)return null;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return parseInt(v.integerValue);if('doubleValue'in v)return v.doubleValue;if('stringValue'in v)return v.stringValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fromFSV);if('mapValue'in v)return fromFS(v.mapValue.fields||{});return null;}
+
+const QUESTIONS=[{"id": 1, "type": "mc", "text": "What is the correct PULSE triage priority when multiple casualties are down simultaneously?", "options": ["Treat in the order they called for help", "Critical first — actively bleeding out — then serious, then walking wounded", "Treat the highest rank first", "Treat whoever is physically closest to you"], "correct": 1}, {"id": 2, "type": "mc", "text": "Where does the RSI Apollo Medivac position itself during a fleet combat engagement?", "options": ["Ahead of the fighters to reach casualties fast", "Directly alongside the gunships", "Behind the fleet — never inside the active engagement zone", "At the centre with HAUL ships"], "correct": 2}, {"id": 3, "type": "mc", "text": "PULSE medics should NOT engage in direct combat unless what specific situation applies?", "options": ["They feel confident they can win", "They must protect a casualty who cannot be moved and has no other cover", "The Captain orders all hands to fight", "Another PULSE member tells them to engage"], "correct": 1}, {"id": 4, "type": "mc", "text": "How long does an incapacitated player have before they bleed out and die in Star Citizen?", "options": ["30 seconds to 1 minute", "5 to 15 minutes depending on injury severity", "1 hour — bleed out is not urgent", "Exactly 3 minutes always"], "correct": 1}, {"id": 5, "type": "gk", "text": "What does Hemozal (MedPen) do when administered to a patient?", "options": ["Treats drug overdose symptoms", "Restores health and stops bleeding — revives incapacitated players", "Manages pain and reduces injury debuffs", "Doubles BDL decay rate"], "correct": 1}, {"id": 6, "type": "gk", "text": "What is the Blood Drug Level (BDL) and what happens when it reaches 100%?", "options": ["BDL measures oxygen — at 100% the player respawns", "BDL measures drug compounds in the bloodstream — at 100% the player enters an Overdosed state, collapses, and takes escalating damage", "BDL measures shield strength — at 100% shields are full", "BDL measures health — at 100% the player is fully healed"], "correct": 1}, {"id": 7, "type": "gk", "text": "What is Resurgera (DetoxPen) used for in Star Citizen medical treatment?", "options": ["Reviving incapacitated players from injury", "Stopping heavy bleeding", "Doubling the BDL decay rate to counter drug overdose", "Treating broken limbs"], "correct": 2}, {"id": 8, "type": "gk", "text": "What is Roxaphen (OpioPen) used for?", "options": ["Reviving incapacitated players", "Stopping bleeding", "Pain management — reduces status effect debuffs caused by injuries", "Treating overdose"], "correct": 2}, {"id": 9, "type": "gk", "text": "To keep a patient safe with the MedGun, their BDL must stay BELOW what threshold to avoid intoxication?", "options": ["Below 25%", "Below 50%", "Below 75%", "Below 100% — reaching 100% triggers overdose and the patient collapses"], "correct": 3}, {"id": 10, "type": "gk", "text": "What medical bed tier is required for full healing including limb restoration?", "options": ["Tier 3 — basic bed found on Cutlass Red and most med-capable ships", "Tier 2 — found in clinics and dedicated medical ships like the Apollo", "Tier 1 — found only in major hospitals", "Any tier — all beds provide full healing"], "correct": 1}, {"id": 11, "type": "scenario", "text": "Three players are down simultaneously during a combat op. One is bleeding out fast, one is incapacitated but currently stable, and one is walking wounded but calling loudly for help.", "scenario": "Walk through exactly how you triage and treat them in order and what you communicate to the team."}, {"id": 12, "type": "scenario", "text": "A player's BDL is climbing fast toward 100% after receiving multiple MedPen doses. They are conscious but their vision is blurring and movement is erratic.", "scenario": "What do you do? What do you administer, in what order, and what do you tell the patient?"}];
+const DIVISION='PULSE';
+const EXAM_ID='RHL-ACM-2956-PLS';
+const ADMIN_PASS='captainram';
+let callsign='',answers={};
+
+function checkCS(){document.getElementById('btn-start').disabled=document.getElementById('cs-inp').value.trim().length<2;}
+function startExam(){callsign=document.getElementById('cs-inp').value.trim();if(callsign.length<2)return;document.getElementById('gate').style.display='none';document.getElementById('progress-wrap').style.display='block';document.getElementById('exam').style.display='block';renderQ(0);}
+
+function renderQ(idx){
+  const q=QUESTIONS[idx];
+  const pct=Math.round(idx/QUESTIONS.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-lbl').textContent='Question '+(idx+1)+' of '+QUESTIONS.length;
+  const isLast=idx===QUESTIONS.length-1;
+  let html='';
+  if(q.type==='mc'||q.type==='gk'){
+    const saved=answers[q.id]!==undefined?answers[q.id].answer:null;
+    const label=q.type==='gk'?'Game Knowledge':'Multiple Choice';
+    const cls=q.type==='gk'?'gk':'mc';
+    html='<div class="question-block active"><div class="q-number">Question '+(idx+1)+' of '+QUESTIONS.length+'</div>'
+      +'<div class="q-type-tag '+cls+'">'+label+'</div>'
+      +'<div class="q-text">'+q.text+'</div>'
+      +'<div class="options" id="opts-'+idx+'">'
+      +q.options.map((o,i)=>'<div class="option'+(saved===i?' selected':'')+'" onclick="pick('+idx+','+i+')" id="o-'+idx+'-'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span><span class="option-text">'+o+'</span></div>').join('')
+      +'</div><div class="q-nav">'
+      +'<button class="btn-nav" onclick="goQ('+(idx-1)+')" '+(idx===0?'disabled':'')+'>&#8592; Back</button>'
+      +'<span class="q-counter">'+(idx+1)+' / '+QUESTIONS.length+'</span>'
+      +'<button class="btn-next" id="bn-'+idx+'" onclick="goQ('+(idx+1)+')" '+(saved===null?'disabled':'')+'>'+(isLast?'Review &#8594;':'Next &#8594;')+'</button>'
+      +'</div></div>';
+  } else {
+    const saved=answers[q.id]!==undefined?answers[q.id].answer:'';
+    html='<div class="question-block active"><div class="q-number">Question '+(idx+1)+' of '+QUESTIONS.length+'</div>'
+      +'<div class="q-type-tag sc">Scenario</div>'
+      +'<div class="q-text">'+q.text+'</div>'
+      +'<div class="q-scenario"><strong style="color:var(--cyan)">Situation:</strong> '+q.scenario+'</div>'
+      +'<textarea class="scenario-textarea" id="sc-'+idx+'" placeholder="Write your response here..." oninput="onSC('+idx+',this)" maxlength="600">'+saved+'</textarea>'
+      +'<div class="char-count" id="cc-'+idx+'">'+saved.length+' / 600</div>'
+      +'<div class="q-nav">'
+      +'<button class="btn-nav" onclick="goQ('+(idx-1)+')" '+(idx===0?'disabled':'')+'>&#8592; Back</button>'
+      +'<span class="q-counter">'+(idx+1)+' / '+QUESTIONS.length+'</span>'
+      +'<button class="btn-next" id="bns-'+idx+'" onclick="goQ('+(idx+1)+')" '+(saved.length<20?'disabled':'')+'>'+(isLast?'Review &#8594;':'Next &#8594;')+'</button>'
+      +'</div></div>';
+  }
+  document.getElementById('exam').innerHTML=html;
+}
+
+function pick(qi,oi){const q=QUESTIONS[qi];answers[q.id]={type:q.type,answer:oi,answerText:q.options[oi],correct:oi===q.correct};document.querySelectorAll('#opts-'+qi+' .option').forEach((el,i)=>el.classList.toggle('selected',i===oi));document.getElementById('bn-'+qi).disabled=false;}
+function onSC(qi,el){const q=QUESTIONS[qi];answers[q.id]={type:'scenario',answer:el.value,correct:null};document.getElementById('cc-'+qi).textContent=el.value.length+' / 600';document.getElementById('bns-'+qi).disabled=el.value.length<20;}
+function goQ(idx){if(idx<0||idx>QUESTIONS.length)return;if(idx===QUESTIONS.length){showReview();return;}renderQ(idx);}
+
+function showReview(){
+  document.getElementById('exam').style.display='none';
+  document.getElementById('prog-fill').style.width='100%';
+  document.getElementById('prog-pct').textContent='100%';
+  document.getElementById('prog-lbl').textContent='Review your answers';
+  const el=document.getElementById('review');el.style.display='block';
+  let html='<div class="review-header"><div class="review-title">Review Your Answers</div>'
+    +'<div class="review-sub">Check answers before submitting. Only written scenario responses can be edited. MC and Game Knowledge answers are locked. Results revealed by Admiral via Discord.</div></div>';
+  QUESTIONS.forEach((q,idx)=>{
+    const ans=answers[q.id];
+    let disp='',cls='';
+    if(!ans)disp='<span style="color:var(--red)">&#9888; Not answered</span>';
+    else if(q.type==='scenario'){disp=ans.answer||'No response';cls='sc-ans';}
+    else disp=String.fromCharCode(65+ans.answer)+'. '+ans.answerText;
+    const edit=q.type==='scenario'?'<button class="btn-nav" style="margin-top:10px;font-size:10px;" onclick="editQ('+idx+')">&#9999; Edit Response</button>':'<div style="font-size:10px;color:var(--text4);margin-top:8px;">MC answers cannot be changed.</div>';
+    html+='<div class="review-item"><div class="review-q">Q'+(idx+1)+' &#xB7; '+(q.type==='gk'?'Game Knowledge':q.type==='mc'?'Multiple Choice':'Scenario')+'</div>'
+      +'<div class="review-question">'+q.text+'</div>'
+      +'<div class="review-answer '+cls+'">'+disp+'</div>'+edit+'</div>';
+  });
+  const ok=QUESTIONS.every(q=>answers[q.id]&&(q.type==='scenario'?answers[q.id].answer.length>=20:true));
+  html+='<button class="btn-submit" id="btn-sub" onclick="submitExam()" '+(ok?'':'disabled')+'>'+(ok?'&#11041; Submit Exam to Admiral &#8594;':'&#9888; Answer All Questions Before Submitting')+'</button>';
+  el.innerHTML=html;
+}
+
+function editQ(idx){document.getElementById('review').style.display='none';document.getElementById('exam').style.display='block';renderQ(idx);}
+
+async function submitExam(){
+  const btn=document.getElementById('btn-sub');btn.disabled=true;btn.textContent='Submitting...';
+  const gradable=QUESTIONS.filter(q=>q.type==='mc'||q.type==='gk');
+  const correct=gradable.filter(q=>answers[q.id]&&answers[q.id].correct).length;
+  const data={callsign,date:new Date().toISOString(),dateFormatted:new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),exam:'Recruit to Trainee - '+DIVISION,examId:EXAM_ID,division:DIVISION,mcScore:correct+'/'+gradable.length,answers:JSON.stringify(QUESTIONS.map(q=>({id:q.id,question:q.text,type:q.type,answerText:answers[q.id]?(q.type==='scenario'?answers[q.id].answer:answers[q.id].answerText):null,correct:answers[q.id]?answers[q.id].correct:null}))),status:'pending',promoted:false};
+  try{const id=await fsAdd('exam_submissions',data);document.getElementById('review').style.display='none';document.getElementById('submitted').style.display='block';document.getElementById('sub-id').textContent='Submission ID: '+id;}
+  catch(e){btn.disabled=false;btn.textContent='Submit Failed - Try Again';console.error(e);}
+}
+
+window.addEventListener('load',()=>{
+  if(window.location.search.includes('admin')){
+    document.getElementById('admin-wrap').innerHTML=
+      '<div style="margin-top:60px;background:#060c18;border:1px solid rgba(232,64,64,0.2);padding:32px;">'
+      +'<div class="admin-title">&#11041; Admiral Review Panel &#x2014; '+DIVISION+'</div>'
+      +'<div class="admin-sub">Showing '+DIVISION+' division submissions only.</div>'
+      +'<div style="display:flex;gap:10px;margin-bottom:20px;" id="alog">'
+      +'<input class="inp" id="apass" type="password" placeholder="Admin password..." style="max-width:300px;text-transform:none;"/>'
+      +'<button class="btn-admin-login" onclick="aLogin()">Unlock Panel</button></div>'
+      +'<div id="asubs"></div></div>';
+  }
+});
+
+function aLogin(){const p=document.getElementById('apass').value;if(p===ADMIN_PASS){document.getElementById('alog').style.display='none';loadSubs();}else{document.getElementById('apass').style.borderColor='var(--red)';setTimeout(()=>document.getElementById('apass').style.borderColor='',1500);}}
+
+async function loadSubs(){
+  const el=document.getElementById('asubs');
+  el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:16px;">Loading...</div>';
+  try{
+    const all=await fsGet('exam_submissions');
+    const docs=all.filter(d=>d.division===DIVISION).sort((a,b)=>new Date(b.date)-new Date(a.date));
+    if(!docs.length){el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:16px;">No submissions yet.</div>';return;}
+    el.innerHTML=docs.map(d=>{
+      const parts=(d.mcScore||'0/10').split('/');
+      const pct=Math.round(parseInt(parts[0])/parseInt(parts[1])*100);
+      let ans=[];try{ans=JSON.parse(d.answers||'[]');}catch(e){}
+      return '<div class="submission-card" id="sc-'+d.id+'">'
+        +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;flex-wrap:wrap;">'
+        +'<div><div class="sub-callsign">'+(d.callsign||'')+'</div><div class="sub-date">'+(d.dateFormatted||'')+' &#xB7; '+DIVISION+'</div></div>'
+        +'<div><div style="font-family:var(--display);font-size:18px;font-weight:700;" class="'+(pct>=70?'pass':'review-score')+'">MC+GK: '+d.mcScore+' ('+pct+'%)</div>'
+        +'<div style="font-size:10px;color:var(--text3);margin-top:4px;">Status: '+(d.promoted?'&#10003; Promoted':d.status||'pending')+'</div></div></div>'
+        +'<div style="margin-bottom:14px;">'+ans.map(a=>'<div style="display:flex;flex-direction:column;gap:3px;padding:7px 0;border-bottom:1px solid var(--text4);">'
+          +'<div style="font-size:10px;color:var(--text3);">Q'+a.id+' ['+( a.type==='gk'?'GK':a.type==='mc'?'MC':'SC')+'] '+a.question+'</div>'
+          +'<div style="font-size:12px;padding-left:16px;" class="'+(a.type==='scenario'?'scenario-ans':a.correct?'correct':'wrong')+'">'
+          +'&#8594; '+(a.answerText||'No answer')+(a.type!=='scenario'?(a.correct?' &#10003;':' &#10007;'):'')+'</div></div>').join('')+'</div>'
+        +(!d.promoted
+          ?'<div style="display:flex;gap:8px;flex-wrap:wrap;">'
+            +'<button class="btn-promote" onclick="approve(this.dataset.id,this.dataset.cs,this.dataset.score,this.dataset.date)" data-id="'+d.id+'" data-cs="'+d.callsign+'" data-score="'+d.mcScore+'" data-date="'+(d.dateFormatted||'')+'">✓ Approve — Promote to Trainee</button>'
+            +'<button class="btn-promote" style="background:var(--red);color:var(--white);" onclick="reject(this.dataset.id,this.dataset.cs)" data-id="'+d.id+'" data-cs="'+d.callsign+'">✗ Reject</button></div>'
+          :'<div style="font-size:11px;color:var(--green);margin-top:8px;">&#10003; Promoted to Trainee</div>')
+        +'</div>';
+    }).join('');
+  }catch(e){el.innerHTML='<div style="font-size:12px;color:var(--red);padding:16px;">Error: '+e.message+'</div>';}
+}
+
+async function approve(id,cs,score,date){
+  if(!confirm('Approve and promote '+cs+' to Trainee ('+DIVISION+')?'))return;
+  // Open window immediately before await to avoid popup blocker
+  const win=showCard(cs,score,date);
+  try{
+    await fsPatch('exam_submissions',id,{promoted:true,status:'approved'});
+    await fsPatch('members',cs,{academyRank:'Trainee',division:DIVISION});
+    const card=document.getElementById('sc-'+id);
+    if(card){card.style.opacity='0';setTimeout(()=>card.remove(),400);}
+  }catch(e){alert('Firestore error: '+e.message);}
+}
+async function reject(id,cs){
+  if(!confirm('Reject '+cs+"'s submission?"))return;
+  // Open window immediately before await to avoid popup blocker
+  const win=showFail(cs);
+  try{
+    await fsPatch('exam_submissions',id,{status:'rejected'});
+    const card=document.getElementById('sc-'+id);
+    if(card){card.style.opacity='0';setTimeout(()=>card.remove(),400);}
+  }catch(e){alert('Firestore error: '+e.message);}
+}
+
+function showCard(cs,score,date){
+  const yr=new Date().getFullYear();
+  const w=window.open('','_blank','width=720,height=680');
+  if(!w){alert('Please allow popups for this site to see the report card.');return null;}
+  w.document.write('<!DOCTYPE html><html><head><title>RAM Promotion</title>'
+    +'<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>'
+    +'<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>'
+    +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#04070f;color:#e8f4ff;font-family:"Share Tech Mono",monospace;padding:40px;}'
+    +'#card{background:#04070f;background-image:linear-gradient(rgba(0,180,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.03) 1px,transparent 1px);background-size:40px 40px;border:1px solid rgba(31,200,160,0.3);padding:36px;max-width:620px;margin:0 auto;position:relative;}'
+    +'#card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00c8ff,#1fc8a0,#00c8ff);}'
+    +'.tag{font-size:9px;letter-spacing:0.3em;color:#00c8ff;text-transform:uppercase;margin-bottom:14px;}'
+    +'.title{font-family:"Barlow Condensed",sans-serif;font-size:52px;font-weight:700;text-transform:uppercase;color:#1fc8a0;line-height:1;margin-bottom:6px;}'
+    +'.sub{font-size:11px;color:#4a7aaa;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:28px;}'
+    +'.div1{height:1px;background:rgba(31,200,160,0.2);margin:20px 0;}'
+    +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:20px;}'
+    +'.field{background:#091220;border:1px solid rgba(0,200,255,0.1);padding:14px 16px;}'
+    +'.fl{font-size:8px;letter-spacing:0.25em;color:#3a6080;text-transform:uppercase;margin-bottom:5px;}'
+    +'.fv{font-size:15px;color:#e8f4ff;} .g{color:#1fc8a0;} .c{color:#00c8ff;} .d{color:#60c8ff;}'
+    +'.seal{text-align:center;padding:20px;background:#060c18;border:1px solid rgba(31,200,160,0.15);margin-bottom:20px;}'
+    +'.si{font-size:32px;margin-bottom:8px;} .st{font-size:10px;letter-spacing:0.18em;color:#2a6a50;text-transform:uppercase;line-height:2;}'
+    +'.fb{display:flex;justify-content:space-between;} .ft{font-size:9px;color:#1a3a2a;letter-spacing:0.15em;text-transform:uppercase;}'
+    +'.bw{max-width:620px;margin:20px auto 0;display:flex;gap:10px;}'
+    +'.btn{border:none;font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:11px 20px;cursor:pointer;flex:1;}'
+    +'.bc{background:#1fc8a0;color:#04070f;} .bd{background:#00c8ff;color:#04070f;}'
+    +'.db{max-width:620px;margin:16px auto 0;background:#060c18;border:1px solid rgba(0,200,255,0.15);border-left:3px solid #00c8ff;padding:20px;}'
+    +'.dl{font-size:9px;letter-spacing:0.2em;color:#00c8ff;text-transform:uppercase;margin-bottom:12px;}'
+    +'.dm{font-size:12px;color:#8ab8d8;line-height:2;white-space:pre-line;}</style></head><body>'
+    +'<div id="card">'
+    +'<div class="tag">&#9001; RAM Space Industries &#xB7; Second Fleet Academy &#xB7; Official Record</div>'
+    +'<div class="title">Promotion<br>Approved</div>'
+    +'<div class="sub">Recruit to Trainee &#xB7; '+DIVISION+' Division Examination</div>'
+    +'<div class="div1"></div>'
+    +'<div class="grid">'
+    +'<div class="field"><div class="fl">Callsign</div><div class="fv c">'+cs+'</div></div>'
+    +'<div class="field"><div class="fl">New Rank</div><div class="fv g">&#9001; Trainee</div></div>'
+    +'<div class="field"><div class="fl">Division</div><div class="fv d">'+DIVISION+'</div></div>'
+    +'<div class="field"><div class="fl">MC+GK Score</div><div class="fv g">'+score+'</div></div>'
+    +'<div class="field"><div class="fl">Date</div><div class="fv" style="font-size:12px;">'+date+'</div></div>'
+    +'<div class="field"><div class="fl">Approved By</div><div class="fv" style="font-size:12px;">CAPTAINRAM - Admiral</div></div>'
+    +'</div>'
+    +'<div class="seal"><div class="si">&#9001;</div>'
+    +'<div class="st">This document certifies that the above cadet has successfully passed<br>the Recruit to Trainee '+DIVISION+' Division examination<br>and is hereby promoted by order of the Admiral.<br>RAM Space Industries &#xB7; Founded in the Verse</div></div>'
+    +'<div class="fb"><div class="ft">Second Fleet Academy &#xB7; '+yr+'</div><div class="ft">'+EXAM_ID+'</div></div>'
+    +'</div>'
+    +'<div class="bw">'
+    +'<button class="btn bc" id="bcp" onclick="cp()">Copy Discord Message</button>'
+    +'<button class="btn bd" id="bdl" onclick="dl()">Download Report Card PNG</button>'
+    +'</div>'
+    +'<div class="db"><div class="dl">Discord Message</div>'
+    +'<div class="dm" id="dm">RAM SPACE INDUSTRIES - ACADEMY PROMOTION NOTICE\n\nCallsign: '+cs+'\nExam: Recruit to Trainee - '+DIVISION+' Division\nResult: APPROVED\nNew Rank: Trainee\nDivision: '+DIVISION+'\nDate: '+date+'\nApproved By: CAPTAINRAM - Admiral\n\nCongratulations, '+cs+'. Your Recruit to Trainee '+DIVISION+' Division exam has been reviewed and approved by the Admiral.\n\nYour next steps:\n- Join 3 ops and earn at least 10 points each\n- Formally select '+DIVISION+' as your primary division\n- Pass the Trainee to Cadet exam\n\nWell done. Keep it up.\n\nRAM Space Industries - Founded in the Verse\n'+EXAM_ID+'</div></div>'
+    +'<script>function cp(){navigator.clipboard.writeText(document.getElementById("dm").innerText).then(()=>{document.getElementById("bcp").textContent="Copied!";setTimeout(()=>document.getElementById("bcp").textContent="Copy Discord Message",2000);});}'
+    +'function dl(){const b=document.getElementById("bdl");b.textContent="Generating...";b.disabled=true;html2canvas(document.getElementById("card"),{backgroundColor:"#04070f",scale:2,useCORS:true,logging:false}).then(c=>{const a=document.createElement("a");a.download="RAM-Promotion-'+cs+'-'+div_name+'-Trainee.png";a.href=c.toDataURL("image/png");a.click();b.textContent="Downloaded!";b.disabled=false;setTimeout(()=>b.textContent="Download Report Card PNG",2000);});}'
+    +'<\/script></body></html>');
+  w.document.close();
+  return w;
+}
+
+function showFail(cs){
+  const yr=new Date().getFullYear();
+  const w=window.open('','_blank','width=720,height=500');
+  if(!w){alert('Please allow popups for this site to see the result card.');return null;}
+  w.document.write('<!DOCTYPE html><html><head><title>RAM Exam Result</title>'
+    +'<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>'
+    +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#04070f;color:#e8f4ff;font-family:"Share Tech Mono",monospace;padding:40px;}'
+    +'#card{background:#04070f;background-image:linear-gradient(rgba(232,64,64,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(232,64,64,0.02) 1px,transparent 1px);background-size:40px 40px;border:1px solid rgba(232,64,64,0.25);padding:36px;max-width:620px;margin:0 auto;position:relative;}'
+    +'#card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#e84040,#ff6060,#e84040);}'
+    +'.tag{font-size:9px;letter-spacing:0.3em;color:#e84040;text-transform:uppercase;margin-bottom:14px;}'
+    +'.title{font-family:"Barlow Condensed",sans-serif;font-size:52px;font-weight:700;text-transform:uppercase;color:#e84040;line-height:1;margin-bottom:6px;}'
+    +'.sub{font-size:11px;color:#4a7aaa;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:28px;}'
+    +'.div1{height:1px;background:rgba(232,64,64,0.2);margin:20px 0;}'
+    +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:20px;}'
+    +'.field{background:#091220;border:1px solid rgba(232,64,64,0.1);padding:14px 16px;}'
+    +'.fl{font-size:8px;letter-spacing:0.25em;color:#3a3040;text-transform:uppercase;margin-bottom:5px;}'
+    +'.fv{font-size:15px;color:#e8f4ff;} .r{color:#e84040;} .c{color:#00c8ff;} .d{color:#60c8ff;}'
+    +'.seal{text-align:center;padding:20px;background:#060c18;border:1px solid rgba(232,64,64,0.1);margin-bottom:20px;}'
+    +'.si{font-size:32px;margin-bottom:8px;} .st{font-size:10px;letter-spacing:0.18em;color:#3a2020;text-transform:uppercase;line-height:2;}'
+    +'.fb{display:flex;justify-content:space-between;} .ft{font-size:9px;color:#2a1a1a;letter-spacing:0.15em;text-transform:uppercase;}'
+    +'.bw{max-width:620px;margin:20px auto 0;}'
+    +'.btn{border:none;font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:11px 20px;cursor:pointer;width:100%;background:#e84040;color:#04070f;}'
+    +'.db{max-width:620px;margin:16px auto 0;background:#060c18;border:1px solid rgba(232,64,64,0.15);border-left:3px solid #e84040;padding:20px;}'
+    +'.dl{font-size:9px;letter-spacing:0.2em;color:#e84040;text-transform:uppercase;margin-bottom:12px;}'
+    +'.dm{font-size:12px;color:#8ab8d8;line-height:2;white-space:pre-line;}</style></head><body>'
+    +'<div id="card">'
+    +'<div class="tag">&#9001; RAM Space Industries &#xB7; Second Fleet Academy &#xB7; Official Record</div>'
+    +'<div class="title">Exam Not<br>Passed</div>'
+    +'<div class="sub">Recruit to Trainee &#xB7; '+DIVISION+' Division Examination</div>'
+    +'<div class="div1"></div>'
+    +'<div class="grid">'
+    +'<div class="field"><div class="fl">Callsign</div><div class="fv c">'+cs+'</div></div>'
+    +'<div class="field"><div class="fl">Division</div><div class="fv d">'+DIVISION+'</div></div>'
+    +'<div class="field"><div class="fl">Result</div><div class="fv r">Not Passed</div></div>'
+    +'<div class="field"><div class="fl">Reviewed By</div><div class="fv" style="font-size:12px;">CAPTAINRAM - Admiral</div></div>'
+    +'</div>'
+    +'<div class="seal"><div class="si">&#9001;</div>'
+    +'<div class="st">Review Academy materials, attend training ops,<br>and retake the exam when ready.<br>RAM Space Industries &#xB7; Founded in the Verse</div></div>'
+    +'<div class="fb"><div class="ft">Second Fleet Academy &#xB7; '+yr+'</div><div class="ft">'+EXAM_ID+'</div></div>'
+    +'</div>'
+    +'<div class="bw"><button class="btn" id="bcp" onclick="cp()">Copy Discord Message</button></div>'
+    +'<div class="db"><div class="dl">Discord Message</div>'
+    +'<div class="dm" id="dm">RAM SPACE INDUSTRIES - ACADEMY EXAM RESULT\n\nCallsign: '+cs+'\nExam: Recruit to Trainee - '+DIVISION+' Division\nResult: NOT PASSED\nReviewed By: CAPTAINRAM - Admiral\n\n'+cs+', your Recruit to Trainee '+DIVISION+' Division exam has been reviewed by the Admiral. Your submission has not met the standard required for promotion at this time.\n\nYou are encouraged to:\n- Review the '+DIVISION+' division procedures and game mechanics\n- Attend your next training op\n- Speak to your Instructor for guidance\n- Retake the exam when you feel ready\n\nRAM Space Industries - Founded in the Verse\n'+EXAM_ID+'</div></div>'
+    +'<script>function cp(){navigator.clipboard.writeText(document.getElementById("dm").innerText).then(()=>{document.getElementById("bcp").textContent="Copied!";setTimeout(()=>document.getElementById("bcp").textContent="Copy Discord Message",2000);}); }'
+    +'<\/script></body></html>');
+  w.document.close();
+  return w;
+}
+</script>
+</body>
+</html>
