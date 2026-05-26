@@ -7,61 +7,56 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta property="og:title" content="RAM Space Industries — Academy"/>
 <meta property="og:description" content="Second Fleet Academy Exam — Login Required"/>
-<title>RAM Space Industries — PULSE Division Exam</title>
+<title>RAM Space Industries — R2T Division Exam</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <style>
-  :root {
-    --bg:#04070f;--bg2:#060c18;--bg3:#091220;
-    --div:#60c8ff;--div-d:rgba(96,200,255,0.12);
-    --cyan:#00c8ff;--amber:#c8960a;--red:#e84040;--green:#1fc8a0;
-    --white:#e8f4ff;--text2:#8ab8d8;--text3:#4a7aaa;--text4:#2a4a6a;
-    --mono:"Share Tech Mono","Courier New",monospace;
-    --display:"Barlow Condensed","Arial Narrow",sans-serif;
-    --border:rgba(0,200,255,0.15);
-  }
+  :root{--bg:#04070f;--bg2:#060c18;--bg3:#091220;--div:#00c8ff;--div-d:rgba(0,200,255,0.12);--cyan:#00c8ff;--amber:#c8960a;--red:#e84040;--green:#1fc8a0;--white:#e8f4ff;--text2:#8ab8d8;--text3:#4a7aaa;--text4:#2a4a6a;--mono:"Share Tech Mono","Courier New",monospace;--display:"Barlow Condensed","Arial Narrow",sans-serif;--border:rgba(0,200,255,0.15);}
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);color:var(--white);font-family:var(--mono);min-height:100vh;
-    background-image:linear-gradient(rgba(0,180,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.03) 1px,transparent 1px);
-    background-size:50px 50px;}
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,7,15,0.97);backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:58px;}
+  body{background:var(--bg);color:var(--white);font-family:var(--mono);min-height:100vh;background-image:linear-gradient(rgba(0,180,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.03) 1px,transparent 1px);background-size:50px 50px;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,7,15,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:58px;}
   .nav-logo{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:0.15em;color:var(--white);text-transform:uppercase;}
   .nav-logo span{color:var(--div);}
-  .nav-tag{font-size:9px;letter-spacing:0.2em;color:var(--div);border:1px solid var(--div);opacity:0.7;padding:3px 10px;text-transform:uppercase;}
+  .nav-tag{font-size:9px;letter-spacing:0.2em;color:var(--div);border:1px solid var(--div);opacity:0.7;padding:3px 10px;text-transform:uppercase;transition:color 0.3s,border-color 0.3s;}
   .container{max-width:860px;margin:0 auto;padding:100px 40px 80px;}
   .exam-header{border-bottom:1px solid var(--border);padding-bottom:32px;margin-bottom:40px;}
-  .exam-tag{font-size:10px;letter-spacing:0.25em;color:var(--div);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+  .exam-tag{font-size:10px;letter-spacing:0.25em;color:var(--div);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:12px;transition:color 0.3s;}
   .exam-tag::before{content:"";display:block;width:24px;height:1px;background:var(--div);}
   .exam-title{font-family:var(--display);font-size:clamp(36px,6vw,64px);font-weight:700;text-transform:uppercase;line-height:0.95;margin-bottom:16px;}
   .exam-title em{font-style:normal;color:var(--div);}
   .exam-sub{font-size:13px;color:var(--text2);line-height:1.8;max-width:600px;}
   .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:40px;}
-  .info-card{background:var(--bg2);border:1px solid var(--border);padding:18px;}
+  .info-card{background:var(--bg2);border:1px solid var(--border);padding:16px;}
   .info-label{font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
-  .info-value{font-family:var(--display);font-size:24px;font-weight:700;color:var(--div);}
+  .info-value{font-family:var(--display);font-size:22px;font-weight:700;color:var(--div);}
   #gate{background:var(--bg2);border:1px solid var(--border);padding:40px;margin-bottom:40px;}
   .gate-title{font-family:var(--display);font-size:28px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
   .gate-sub{font-size:12px;color:var(--text2);margin-bottom:24px;}
-  .inp{width:100%;background:rgba(0,200,255,0.04);border:1px solid var(--border);color:var(--white);
-    font-family:var(--mono);font-size:13px;padding:12px 16px;outline:none;transition:border-color 0.2s;}
+  .inp{width:100%;background:rgba(0,200,255,0.04);border:1px solid var(--border);color:var(--white);font-family:var(--mono);font-size:13px;padding:12px 16px;outline:none;transition:border-color 0.2s;margin-bottom:12px;}
   .inp:focus{border-color:var(--div);}
   .inp::placeholder{color:var(--text4);}
-  .btn-start{width:100%;margin-top:14px;background:var(--div);color:var(--bg);border:none;
-    font-family:var(--mono);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;padding:14px;cursor:pointer;font-weight:700;}
+  .div-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:20px;}
+  .div-card{background:var(--bg3);border:2px solid var(--text4);padding:14px;cursor:pointer;transition:all 0.15s;text-align:center;}
+  .div-card:hover{border-color:var(--div);}
+  .div-card.selected{border-color:var(--div);background:var(--div-d);}
+  .div-card.selected .div-name{color:var(--div);}
+  .div-icon{margin-bottom:6px;}
+  .div-name{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);}
+  .div-sub{font-size:9px;color:var(--text4);margin-top:3px;}
+  .btn-start{width:100%;background:var(--div);color:var(--bg);border:none;font-family:var(--mono);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;padding:14px;cursor:pointer;font-weight:700;}
   .btn-start:disabled{background:var(--text4);cursor:not-allowed;}
   #progress-wrap{display:none;margin-bottom:32px;}
   .progress-label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:0.15em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
   .progress-track{height:2px;background:var(--bg3);}
   .progress-fill{height:100%;background:var(--div);transition:width 0.4s ease;width:0%;}
   #exam{display:none;}
-  .question-block{background:var(--bg2);border:1px solid var(--border);padding:32px;margin-bottom:4px;display:none;}
+  .question-block{background:var(--bg2);border:1px solid var(--border);padding:32px;display:none;}
   .question-block.active{display:block;}
   .q-number{font-size:9px;letter-spacing:0.25em;color:var(--text3);text-transform:uppercase;margin-bottom:12px;}
   .q-type-tag{display:inline-block;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;padding:2px 8px;margin-bottom:16px;border:1px solid;}
   .q-type-tag.mc{color:var(--div);border-color:var(--div);opacity:0.8;}
   .q-type-tag.gk{color:var(--amber);border-color:var(--amber);opacity:0.8;}
   .q-type-tag.sc{color:var(--cyan);border-color:var(--cyan);opacity:0.8;}
-  .q-text{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.3;margin-bottom:24px;color:var(--white);}
+  .q-text{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.3;margin-bottom:24px;color:var(--white);}
   .q-scenario{background:var(--bg3);border-left:2px solid var(--cyan);padding:14px 16px;font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:20px;}
   .options{display:flex;flex-direction:column;gap:6px;}
   .option{display:flex;align-items:center;gap:14px;background:var(--bg3);border:1px solid var(--text4);padding:14px 16px;cursor:pointer;transition:all 0.15s;}
@@ -70,8 +65,7 @@
   .option.selected .option-letter{color:var(--div);}
   .option-text{font-size:13px;line-height:1.6;color:var(--text2);}
   .option.selected .option-text{color:var(--white);}
-  .scenario-textarea{width:100%;background:rgba(0,200,255,0.04);border:1px solid var(--border);color:var(--white);
-    font-family:var(--mono);font-size:13px;padding:14px 16px;outline:none;resize:vertical;min-height:140px;line-height:1.8;}
+  .scenario-textarea{width:100%;background:rgba(0,200,255,0.04);border:1px solid var(--border);color:var(--white);font-family:var(--mono);font-size:13px;padding:14px 16px;outline:none;resize:vertical;min-height:140px;line-height:1.8;}
   .scenario-textarea:focus{border-color:var(--div);}
   .char-count{font-size:10px;color:var(--text3);text-align:right;margin-top:6px;}
   .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border);}
@@ -97,40 +91,38 @@
   .submitted-icon{font-size:48px;margin-bottom:20px;display:block;}
   .submitted-title{font-family:var(--display);font-size:40px;font-weight:700;text-transform:uppercase;color:var(--green);margin-bottom:12px;}
   .submitted-sub{font-size:14px;color:var(--text2);line-height:1.8;max-width:500px;margin:0 auto;}
-  .admin-title{font-family:var(--display);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
-  .admin-sub{font-size:12px;color:var(--text3);margin-bottom:24px;}
+  .admin-title{font-family:var(--display);font-size:26px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+  .admin-sub{font-size:12px;color:var(--text3);margin-bottom:20px;}
   .btn-admin-login{background:var(--red);color:var(--white);border:none;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer;}
-  .submission-card{background:var(--bg2);border:1px solid var(--border);padding:22px;margin-bottom:4px;transition:opacity 0.4s;}
-  .sub-callsign{font-family:var(--display);font-size:20px;font-weight:700;text-transform:uppercase;}
-  .sub-date{font-size:10px;color:var(--text3);letter-spacing:0.1em;}
-  .pass{color:var(--green);} .review-score{color:var(--amber);}
-  .correct{color:var(--green);} .wrong{color:var(--red);} .scenario-ans{color:var(--amber);font-style:italic;}
-  .btn-promote{background:var(--green);color:var(--bg);border:none;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:6px 16px;cursor:pointer;margin-top:12px;}
+  .submission-card{background:var(--bg2);border:1px solid var(--border);padding:20px;margin-bottom:4px;transition:opacity 0.4s;}
+  .pass{color:var(--green);}.review-score{color:var(--amber);}.correct{color:var(--green);}.wrong{color:var(--red);}.scenario-ans{color:var(--amber);font-style:italic;}
+  .btn-promote{background:var(--green);color:var(--bg);border:none;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:6px 16px;cursor:pointer;margin-top:10px;}
   footer{margin-top:80px;padding:32px 40px;border-top:1px solid var(--border);font-size:10px;color:var(--text4);letter-spacing:0.15em;text-transform:uppercase;text-align:center;}
-  @media(max-width:600px){.container{padding:90px 20px 60px;}nav{padding:0 20px;}.info-grid{grid-template-columns:1fr;}}
+  @media(max-width:600px){.container{padding:90px 20px 60px;}nav{padding:0 20px;}.info-grid,.div-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
 <nav>
   <div class="nav-logo">RAM<span> Space Industries</span></div>
-  <div class="nav-tag">⬡ PULSE Division Exam</div>
+  <div class="nav-tag" id="nav-tag">&#11041; Recruit &#8594; Trainee · Division Exam</div>
 </nav>
 <div class="container">
   <div class="exam-header">
-    <div class="exam-tag">Second Fleet Academy — PULSE Division</div>
-    <h1 class="exam-title">Recruit <em>→</em> Trainee<br><em>PULSE</em> Exam</h1>
-    <p class="exam-sub">This exam tests your knowledge of PULSE division medical procedures, in-game drug mechanics, and org protocols. Complete all questions honestly. Submitted to the Admiral for review.</p>
+    <div class="exam-tag" id="exam-tag">Second Fleet Academy · Division Examination</div>
+    <h1 class="exam-title">Recruit <em>&#8594;</em> Trainee<br><em id="title-div">Division</em> Exam</h1>
+    <p class="exam-sub">Select your primary division below. Your questions will load based on that division. Complete all questions honestly. Your answers are submitted to the Admiral for review.</p>
   </div>
   <div class="info-grid">
     <div class="info-card"><div class="info-label">Questions</div><div class="info-value">12</div></div>
-    <div class="info-card"><div class="info-label">Division</div><div class="info-value" style="font-size:18px;">PULSE</div></div>
-    <div class="info-card"><div class="info-label">Log Number</div><div class="info-value" style="font-size:13px;color:var(--amber);">RHL-ACM-2956-PLS</div></div>
+    <div class="info-card"><div class="info-label">Type</div><div class="info-value" style="font-size:14px;">MC · GK · Scenario</div></div>
+    <div class="info-card"><div class="info-label">Log ID</div><div class="info-value" style="font-size:11px;">RHL-ACM-2956-D</div></div>
   </div>
   <div id="gate">
-    <div class="gate-title">Enter Your Callsign</div>
-    <div class="gate-sub">Your answers will be submitted under your callsign. Make sure it matches exactly.</div>
-    <input class="inp" id="cs-inp" placeholder="Enter callsign..." maxlength="30" oninput="this.value=this.value.toUpperCase();checkCS()"/>
-    <button class="btn-start" id="btn-start" onclick="startExam()" disabled>Begin PULSE Examination &#8594;</button>
+    <div class="gate-title">Enter Your Details</div>
+    <div class="gate-sub">Enter your callsign then select your division. Questions load based on your selection.</div>
+    <input class="inp" id="cs-inp" placeholder="Enter callsign..." maxlength="30" oninput="this.value=this.value.toUpperCase();checkGate()"/>
+    <div class="div-grid" id="div-grid"></div>
+    <button class="btn-start" id="btn-start" onclick="startExam()" disabled>Select a division to begin</button>
   </div>
   <div id="progress-wrap">
     <div class="progress-label"><span id="prog-lbl">Question 1 of 12</span><span id="prog-pct">0%</span></div>
@@ -142,59 +134,131 @@
     <div class="submitted-box">
       <span class="submitted-icon">&#11041;</span>
       <div class="submitted-title">Exam Submitted</div>
-      <p class="submitted-sub">Your PULSE division exam has been submitted to the Admiral for review. You will be notified via Discord. Stand by, Recruit.</p>
+      <p class="submitted-sub" id="sub-msg">Your division exam has been submitted to the Admiral for review. You will be notified via Discord.</p>
       <div style="margin-top:20px;font-size:11px;color:var(--text3);letter-spacing:0.15em;" id="sub-id"></div>
     </div>
   </div>
   <div id="admin-wrap"></div>
 </div>
-<footer>RAM Space Industries &#xB7; Second Fleet Academy &#xB7; RHL-ACM-2956-PLS &#xB7; Founded in the Verse</footer>
+<footer>RAM Space Industries &#xB7; Second Fleet Academy &#xB7; RHL-ACM-2956-D &#xB7; Founded in the Verse</footer>
 <script>
 const FS='https://firestore.googleapis.com/v1/projects/ramsorg-e0c22/databases/(default)/documents';
 async function fsAdd(col,data){const r=await fetch(FS+'/'+col,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:toFS(data)})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'fail');return j.name.split('/').pop();}
-async function fsGet(col){const r=await fetch(FS+'/'+col+'?pageSize=100');const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'fail');return(j.documents||[]).map(d=>({id:d.name.split('/').pop(),...fromFS(d.fields)}));}
+async function fsGet(col){const r=await fetch(FS+'/'+col+'?pageSize=200');const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'fail');return(j.documents||[]).map(d=>({id:d.name.split('/').pop(),...fromFS(d.fields)}));}
 async function fsPatch(col,id,data){const keys=Object.keys(data);const url=FS+'/'+col+'/'+id+'?'+keys.map(k=>'updateMask.fieldPaths='+k).join('&');const r=await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:toFS(data)})});return r.ok;}
 function toFS(o){const f={};for(const[k,v]of Object.entries(o))f[k]=toFSV(v);return f;}
 function toFSV(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(typeof v==='string')return{stringValue:v};if(Array.isArray(v))return{arrayValue:{values:v.map(toFSV)}};if(typeof v==='object')return{mapValue:{fields:toFS(v)}};return{stringValue:String(v)};}
 function fromFS(f){if(!f)return{};const o={};for(const[k,v]of Object.entries(f))o[k]=fromFSV(v);return o;}
 function fromFSV(v){if('nullValue'in v)return null;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return parseInt(v.integerValue);if('doubleValue'in v)return v.doubleValue;if('stringValue'in v)return v.stringValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fromFSV);if('mapValue'in v)return fromFS(v.mapValue.fields||{});return null;}
 
-const QUESTIONS=[{"id": 1, "type": "mc", "text": "What is the correct PULSE triage priority when multiple casualties are down simultaneously?", "options": ["Treat in the order they called for help", "Critical first — actively bleeding out — then serious, then walking wounded", "Treat the highest rank first", "Treat whoever is physically closest to you"], "correct": 1}, {"id": 2, "type": "mc", "text": "Where does the RSI Apollo Medivac position itself during a fleet combat engagement?", "options": ["Ahead of the fighters to reach casualties fast", "Directly alongside the gunships", "Behind the fleet — never inside the active engagement zone", "At the centre with HAUL ships"], "correct": 2}, {"id": 3, "type": "mc", "text": "PULSE medics should NOT engage in direct combat unless what specific situation applies?", "options": ["They feel confident they can win", "They must protect a casualty who cannot be moved and has no other cover", "The Captain orders all hands to fight", "Another PULSE member tells them to engage"], "correct": 1}, {"id": 4, "type": "mc", "text": "How long does an incapacitated player have before they bleed out and die in Star Citizen?", "options": ["30 seconds to 1 minute", "5 to 15 minutes depending on injury severity", "1 hour — bleed out is not urgent", "Exactly 3 minutes always"], "correct": 1}, {"id": 5, "type": "gk", "text": "What does Hemozal (MedPen) do when administered to a patient?", "options": ["Treats drug overdose symptoms", "Restores health and stops bleeding — revives incapacitated players", "Manages pain and reduces injury debuffs", "Doubles BDL decay rate"], "correct": 1}, {"id": 6, "type": "gk", "text": "What is the Blood Drug Level (BDL) and what happens when it reaches 100%?", "options": ["BDL measures oxygen — at 100% the player respawns", "BDL measures drug compounds in the bloodstream — at 100% the player enters an Overdosed state, collapses, and takes escalating damage", "BDL measures shield strength — at 100% shields are full", "BDL measures health — at 100% the player is fully healed"], "correct": 1}, {"id": 7, "type": "gk", "text": "What is Resurgera (DetoxPen) used for in Star Citizen medical treatment?", "options": ["Reviving incapacitated players from injury", "Stopping heavy bleeding", "Doubling the BDL decay rate to counter drug overdose", "Treating broken limbs"], "correct": 2}, {"id": 8, "type": "gk", "text": "What is Roxaphen (OpioPen) used for?", "options": ["Reviving incapacitated players", "Stopping bleeding", "Pain management — reduces status effect debuffs caused by injuries", "Treating overdose"], "correct": 2}, {"id": 9, "type": "gk", "text": "To keep a patient safe with the MedGun, their BDL must stay BELOW what threshold to avoid intoxication?", "options": ["Below 25%", "Below 50%", "Below 75%", "Below 100% — reaching 100% triggers overdose and the patient collapses"], "correct": 3}, {"id": 10, "type": "gk", "text": "What medical bed tier is required for full healing including limb restoration?", "options": ["Tier 3 — basic bed found on Cutlass Red and most med-capable ships", "Tier 2 — found in clinics and dedicated medical ships like the Apollo", "Tier 1 — found only in major hospitals", "Any tier — all beds provide full healing"], "correct": 1}, {"id": 11, "type": "scenario", "text": "Three players are down simultaneously during a combat op. One is bleeding out fast, one is incapacitated but currently stable, and one is walking wounded but calling loudly for help.", "scenario": "Walk through exactly how you triage and treat them in order and what you communicate to the team."}, {"id": 12, "type": "scenario", "text": "A player's BDL is climbing fast toward 100% after receiving multiple MedPen doses. They are conscious but their vision is blurring and movement is erratic.", "scenario": "What do you do? What do you administer, in what order, and what do you tell the patient?"}];
-const DIVISION='PULSE';
-const EXAM_ID='RHL-ACM-2956-PLS';
+const ALL_QUESTIONS={"VANGUARD": [{"id": 1, "type": "mc", "text": "In a fleet op, VANGUARD fighters fly in what position relative to the main fleet?", "options": ["At the rear protecting support ships", "On the flanks and forward of the fleet", "In the centre alongside haulers", "At maximum sensor range away from the fleet"], "correct": 1}, {"id": 2, "type": "mc", "text": "You receive an order from your Captain during a live op that you disagree with. What do you do?", "options": ["Argue over fleet comms", "Ignore it and do what you think is right", "Follow the order then raise it during debrief", "Ask other fleet members to vote"], "correct": 2}, {"id": 3, "type": "mc", "text": "What is the correct action when you spot a hostile ship during an op?", "options": ["Open fire immediately", "Shout in Discord voice without any structure", "Call out contact by position and distance on comms", "Type it in Discord text channel"], "correct": 2}, {"id": 4, "type": "mc", "text": "VANGUARD fighters must NOT advance past what line in a combat engagement formation?", "options": ["The support ship line", "The gunship firing line", "The Fleet Commanders ship", "The edge of the system"], "correct": 1}, {"id": 5, "type": "gk", "text": "In Star Citizen 4.8+, what happens when a ships power plant reaches critical damage state?", "options": ["It loses shields only", "It slows down significantly", "The entire vessel explodes", "It enters silent running mode"], "correct": 2}, {"id": 6, "type": "gk", "text": "Which weapon type best penetrates ship armor and damages internal components once shields are down?", "options": ["Energy laser repeaters", "Ballistic weapons", "Distortion weapons", "Missile pods"], "correct": 1}, {"id": 7, "type": "gk", "text": "In the MFD power allocation, what does prioritising ENGINES do?", "options": ["Increases weapon damage", "Improves speed and maneuverability but weakens shields and weapons", "Boosts shield regeneration", "Has no effect in combat"], "correct": 1}, {"id": 8, "type": "gk", "text": "What is the recommended starter fighter for all RAM VANGUARD Privates?", "options": ["Aegis Vanguard Warden", "Anvil F7C Hornet Mk II", "Drake Cutlass Black", "RSI Aurora MR"], "correct": 1}, {"id": 9, "type": "gk", "text": "In Star Citizen 4.8 engineering, what does a damaged power relay inside a ship do?", "options": ["Causes the entire ship to lose power", "Cuts power to a whole section even if the main power plant is fine", "Only affects weapons", "Causes the quantum drive to fail"], "correct": 1}, {"id": 10, "type": "mc", "text": "What is the minimum player count for a VANGUARD Alpha Combat Squad op?", "options": ["1 player", "3 players", "6 players", "10 players"], "correct": 2}, {"id": 11, "type": "scenario", "text": "You are escorting a HAUL ship and a hostile fighter starts drawing you away from the convoy.", "scenario": "If you chase the hostile you protect the fleet but pull away from the HAUL ship. If you break off they may follow you back. What do you do and why?"}, {"id": 12, "type": "scenario", "text": "During an Alpha Squad op your squad lead orders a retreat but you believe one more pass could finish the target.", "scenario": "What do you do in the moment? What do you say or do after the op if you still believe the call was wrong?"}], "HAUL": [{"id": 1, "type": "mc", "text": "Where do HAUL ships position themselves in the standard RAM fleet transit formation?", "options": ["At the front leading the fleet", "On the flanks with VANGUARD", "In the protected centre of the fleet", "At the rear as fallback"], "correct": 2}, {"id": 2, "type": "mc", "text": "Under what condition may a Hull C operate without a VANGUARD escort?", "options": ["When cargo is low value", "When the route is well known", "Never — Hull C always requires VANGUARD escort", "When the Captain approves"], "correct": 2}, {"id": 3, "type": "mc", "text": "Who coordinates supply runs and tracks org inventory during a Gamma fleet op?", "options": ["The Fleet Commander", "The Captain of the HAUL flagship", "The Quartermaster", "The Admiral"], "correct": 2}, {"id": 4, "type": "mc", "text": "What is the recommended first medium hauler for all HAUL Privates?", "options": ["MISC Hull C", "Drake Caterpillar", "Argo RAFT", "RSI Constellation Taurus"], "correct": 2}, {"id": 5, "type": "gk", "text": "What is the ARGO ATLS and what is it used for in HAUL operations?", "options": ["A combat drone for escort", "A cargo loading exosuit that speeds up all loading operations", "A medical evacuation vehicle", "A ship repair tool"], "correct": 1}, {"id": 6, "type": "gk", "text": "What must you do before making a quantum jump with cargo aboard?", "options": ["Notify the Fleet Commander", "Jettison excess cargo", "Secure all cargo before jumping — unsecured cargo can shift or be lost", "Check shield levels"], "correct": 2}, {"id": 7, "type": "gk", "text": "In Star Citizen 4.8, what happens if you overload a ships power pool with too many active weapon systems?", "options": ["Weapons deal more damage", "Lower priority weapons receive insufficient power and become nonfunctional", "The ship explodes immediately", "Shields automatically compensate"], "correct": 1}, {"id": 8, "type": "gk", "text": "Which ship is the flagship large hauler assigned to the RAM HAUL division?", "options": ["MISC Freelancer MAX", "Argo RAFT", "MISC Hull C", "Drake Cutlass Black"], "correct": 2}, {"id": 9, "type": "gk", "text": "What is the MISC Starlite used for in 4.8 fleet operations?", "options": ["Combat escort for haulers", "Dedicated in-flight refueling of other ships", "Long range exploration", "Medical evacuation"], "correct": 1}, {"id": 10, "type": "mc", "text": "During a Gamma Industrial fleet op, who leads the cargo element?", "options": ["Fleet Commander", "CLAIM division", "HAUL division leads cargo — CLAIM leads mining", "The Admiral"], "correct": 2}, {"id": 11, "type": "scenario", "text": "Your Hull C is fully loaded and en route to sell when two hostile ships appear on scanner.", "scenario": "You have no weapons, a full hold of valuable ore, and no VANGUARD escort in range. Walk through exactly what you do step by step."}, {"id": 12, "type": "scenario", "text": "You notice a HAUL member taking extracted ore from a completed mining op without logging it with the Quartermaster.", "scenario": "What do you do? Who do you speak to and when?"}], "CORE": [{"id": 1, "type": "mc", "text": "What is the correct repair priority order for CORE engineers on a damaged combat ship?", "options": ["Weapons first then shields then hull", "Life support first, then thrusters, then weapons, then hull", "Hull first then everything else", "Whatever the Captain asks for first"], "correct": 1}, {"id": 2, "type": "mc", "text": "Where does the Aegis Vulcan position itself relative to the combat line during an engagement?", "options": ["Ahead of fighters to provide cover", "Directly alongside the gunships", "Behind the fleet — never entering the engagement zone", "At the edge of the system"], "correct": 2}, {"id": 3, "type": "mc", "text": "What must a CORE engineer do before making major power reroutes on a crewed ship?", "options": ["Wait until battle is over", "Notify the Captain before making the change", "Do it silently to save time", "Post it in Discord"], "correct": 1}, {"id": 4, "type": "mc", "text": "What ship does CORE division use as a Forward Operating Base in Gamma Industrial fleet ops?", "options": ["Aegis Hammerhead", "RSI Polaris", "Drake Ironclad Assault", "MISC Hull C"], "correct": 2}, {"id": 5, "type": "gk", "text": "In Star Citizen 4.8, what happens if a power relay inside a ship is damaged?", "options": ["The whole ship loses power immediately", "Power is cut to an entire section even if the main power plant is fine", "Only weapons are affected", "The quantum drive fails"], "correct": 1}, {"id": 6, "type": "gk", "text": "Which component sizes can be replaced while in flight in Star Citizen 4.8?", "options": ["All sizes", "Only Size 0 to Size 2 — larger sizes require docking", "Only Size 3 and above", "No components can be replaced in flight"], "correct": 1}, {"id": 7, "type": "gk", "text": "What tool is used by CORE engineers to repair or remove lightweight ship components?", "options": ["Multitool with LifeGuard module", "SRT Laser Tool with RMC", "Greycat ROC", "ParaMed medical device"], "correct": 1}, {"id": 8, "type": "gk", "text": "What happens inside a ship if components overheat due to poor heat management in 4.8?", "options": ["Nothing — heat is cosmetic only", "Fires can break out and systems can shut down from excess heat buildup", "The ship automatically vents heat safely", "Weapons deal more damage temporarily"], "correct": 1}, {"id": 9, "type": "gk", "text": "In 4.8 engineering, how can an engineer deny oxygen to hostile boarders inside a ship?", "options": ["Seal all doors manually", "Use the Engineering console Rooms View to vent specific compartments via Life Support", "Activate the self-destruct sequence", "Turn off the quantum drive"], "correct": 1}, {"id": 10, "type": "mc", "text": "The Aegis Vulcan can repair, refuel, and do what else for fleet ships?", "options": ["Transport cargo", "Rearm ships with ammunition", "Provide full medical treatment", "Hack enemy ships"], "correct": 1}, {"id": 11, "type": "scenario", "text": "During a fleet op your Vulcan is repairing a fighter at 40% hull when a second ship calls urgent repairs — it is at 20% hull on the other side of the formation.", "scenario": "You cannot reach both in time. What do you do and what do you communicate?"}, {"id": 12, "type": "scenario", "text": "The Captain orders you to reroute all power to weapons immediately. Your coolers are already at 90% capacity.", "scenario": "What do you do and what do you tell the Captain?"}], "CLAIM": [{"id": 1, "type": "mc", "text": "Before CLAIM ships begin mining in a new zone during a fleet op, what must happen first?", "options": ["CLAIM moves in and starts scanning immediately", "VANGUARD establishes a security perimeter and gives the all-clear", "The Admiral approves the zone", "HAUL arrives to set up collection"], "correct": 1}, {"id": 2, "type": "mc", "text": "During a Gamma Industrial op, who transports the extracted ore?", "options": ["CLAIM ships haul their own ore", "HAUL picks it up — CLAIM does not haul their own product in fleet ops", "The Fleet Commander decides case by case", "CORE ships carry it"], "correct": 1}, {"id": 3, "type": "mc", "text": "What is the recommended solo mining ship for all CLAIM Privates starting out?", "options": ["MISC Prospector", "Argo MOLE", "RSI Arrastra", "Drake Caterpillar"], "correct": 0}, {"id": 4, "type": "mc", "text": "How many laser operator seats does the Argo MOLE have?", "options": ["1", "2", "3", "5"], "correct": 2}, {"id": 5, "type": "gk", "text": "What does the GREEN ZONE on the mining charge gauge represent?", "options": ["The overcharge danger zone where the rock explodes", "The scanner range limit", "The optimal power window — keep energy here to fracture safely", "The zone where extraction begins automatically"], "correct": 2}, {"id": 6, "type": "gk", "text": "What happens if the overcharge sensor completely fills during a mining operation?", "options": ["The rock is extracted automatically", "The rock explodes — potentially damaging or destroying your ship", "The rock becomes immune to further mining", "The mining laser shuts off safely"], "correct": 1}, {"id": 7, "type": "gk", "text": "What does HIGH INSTABILITY on a rock mean for a miner?", "options": ["The rock has high resistance and needs more power", "The rock is extremely valuable", "The charge level is volatile — small laser changes can cause large dangerous energy swings", "The rock is too small to mine profitably"], "correct": 2}, {"id": 8, "type": "gk", "text": "What does the Optimum mining module do to help miners?", "options": ["Increases laser power by 50%", "Widens the optimal charge window giving more safe room before entering overcharge", "Reduces rock resistance dramatically", "Speeds up extraction rate"], "correct": 1}, {"id": 9, "type": "gk", "text": "What ground vehicle is used for surface mining of gems and small rocks on planets and moons?", "options": ["Argo MOLE turret deployed as a ground unit", "Greycat ROC ground mining vehicle", "RSI Arrastra portable refinery", "Hand scanner only"], "correct": 1}, {"id": 10, "type": "gk", "text": "At what approximate range can the 4.8 scan system identify the majority composition of a rock?", "options": ["500 meters", "1 kilometer", "3.5 kilometers", "15 kilometers"], "correct": 2}, {"id": 11, "type": "scenario", "text": "You are mid-fracture on a high-instability rock and the charge level keeps spiking into the overcharge zone despite low laser power.", "scenario": "Walk through the steps you take to manage the rock safely — what tools, modules, or techniques would you use and in what order?"}, {"id": 12, "type": "scenario", "text": "Two hostile ships appear while your team is mid-fracture on a large rock. VANGUARD is 30 seconds away.", "scenario": "Do you finish the fracture, abort immediately, or something else? What do you communicate and to whom?"}], "PULSE": [{"id": 1, "type": "mc", "text": "What is the correct PULSE triage priority when multiple casualties are down simultaneously?", "options": ["Treat in the order they called for help", "Critical first — actively bleeding out — then serious, then walking wounded", "Treat the highest rank first", "Treat whoever is physically closest to you"], "correct": 1}, {"id": 2, "type": "mc", "text": "Where does the RSI Apollo Medivac position itself during a fleet combat engagement?", "options": ["Ahead of the fighters to reach casualties fast", "Directly alongside the gunships", "Behind the fleet — never inside the active engagement zone", "At the centre with HAUL ships"], "correct": 2}, {"id": 3, "type": "mc", "text": "PULSE medics should NOT engage in direct combat unless what specific situation applies?", "options": ["They feel confident they can win", "They must protect a casualty who cannot be moved and has no other cover", "The Captain orders all hands to fight", "Another PULSE member tells them to engage"], "correct": 1}, {"id": 4, "type": "mc", "text": "How long does an incapacitated player have before they bleed out in Star Citizen?", "options": ["30 seconds to 1 minute", "5 to 15 minutes depending on injury severity", "1 hour — bleed out is not urgent", "Exactly 3 minutes always"], "correct": 1}, {"id": 5, "type": "gk", "text": "What does Hemozal (MedPen) do when administered to a patient?", "options": ["Treats drug overdose symptoms", "Restores health and stops bleeding — revives incapacitated players", "Manages pain and reduces injury debuffs", "Doubles BDL decay rate"], "correct": 1}, {"id": 6, "type": "gk", "text": "What is the Blood Drug Level (BDL) and what happens when it reaches 100%?", "options": ["BDL measures oxygen — at 100% the player respawns", "BDL measures drug compounds in the bloodstream — at 100% the player enters overdose, collapses, and takes escalating damage", "BDL measures shield strength — at 100% shields are full", "BDL measures health — at 100% the player is fully healed"], "correct": 1}, {"id": 7, "type": "gk", "text": "What is Resurgera (DetoxPen) used for in Star Citizen medical treatment?", "options": ["Reviving incapacitated players from injury", "Stopping heavy bleeding", "Doubling the BDL decay rate to counter drug overdose", "Treating broken limbs"], "correct": 2}, {"id": 8, "type": "gk", "text": "What is Roxaphen (OpioPen) used for?", "options": ["Reviving incapacitated players", "Stopping bleeding", "Pain management — reduces status effect debuffs caused by injuries", "Treating overdose"], "correct": 2}, {"id": 9, "type": "gk", "text": "To keep a patient safe with the MedGun their BDL must stay below what threshold to avoid intoxication?", "options": ["Below 25%", "Below 50%", "Below 75%", "Below 100% — reaching 100% triggers overdose and the patient collapses"], "correct": 3}, {"id": 10, "type": "gk", "text": "What medical bed tier is required for full healing including limb restoration?", "options": ["Tier 3 — basic bed found on Cutlass Red", "Tier 2 — found in clinics and dedicated medical ships like the Apollo", "Tier 1 — found only in major hospitals", "Any tier — all beds provide full healing"], "correct": 1}, {"id": 11, "type": "scenario", "text": "Three players are down simultaneously during a combat op. One is bleeding out fast, one is incapacitated but currently stable, and one is walking wounded but calling loudly for help.", "scenario": "Walk through exactly how you triage and treat them in order and what you communicate to the team."}, {"id": 12, "type": "scenario", "text": "A player's BDL is climbing fast toward 100% after receiving multiple MedPen doses. They are conscious but their vision is blurring and movement is erratic.", "scenario": "What do you do? What do you administer, in what order, and what do you tell the patient?"}], "HORIZON": [{"id": 1, "type": "mc", "text": "What is the primary role of HORIZON pathfinders during a fleet op?", "options": ["Engage hostiles before the fleet arrives", "Advance ahead of the fleet, clear routes, and report threats before the main fleet moves", "Stay at the rear and guard support ships", "Coordinate cargo operations for HAUL"], "correct": 1}, {"id": 2, "type": "mc", "text": "If a HORIZON scout makes contact with a hostile during a solo recon mission, what should they do first?", "options": ["Engage immediately to protect the route", "Break off and report to fleet command — do not fight", "Call for backup then hold position and wait", "Ignore it and continue the recon"], "correct": 1}, {"id": 3, "type": "mc", "text": "What is the flagship exploration ship of the RAM HORIZON division?", "options": ["Origin 600i Explorer", "Drake Cutlass Black", "Anvil Carrack", "RSI Constellation Aquila"], "correct": 2}, {"id": 4, "type": "mc", "text": "All HORIZON discoveries and new system data must be reported to whom?", "options": ["Posted in general Discord only", "The Quartermaster and Fleet Commander — new systems also reported to SHADE for intel", "Kept private by the discovering pilot", "Sold directly on the open market"], "correct": 1}, {"id": 5, "type": "gk", "text": "In Star Citizen 4.8, at what range can the scan system identify the majority composition of a rock?", "options": ["500 meters", "1 kilometer", "3.5 kilometers", "10 kilometers"], "correct": 2}, {"id": 6, "type": "gk", "text": "What does actively pinging your scanner do besides detecting nearby objects?", "options": ["Nothing — pinging is fully passive and undetectable", "It exposes your position to nearby ships — use it carefully in hostile space", "It automatically marks all hostiles for the fleet", "It charges your quantum drive faster"], "correct": 1}, {"id": 7, "type": "gk", "text": "What is the difference between Active and Passive scanning in Star Citizen?", "options": ["No difference — both give the same information", "Active scan gives more detail but reveals your presence — passive scan is stealthy but gives less information", "Long range vs short range only", "Combat mode vs navigation mode only"], "correct": 1}, {"id": 8, "type": "gk", "text": "What does the Anvil Carrack have onboard that makes it self-sufficient during long range ops?", "options": ["A hangar large enough for fighters", "An onboard medical bay", "A full ore refinery", "A capital ship docking clamp"], "correct": 1}, {"id": 9, "type": "gk", "text": "What snub scout ship is included with the Carrack used by HORIZON scouts to push ahead?", "options": ["Anvil Arrow", "Anvil C8 Pisces", "Drake Dragonfly", "MISC Razor"], "correct": 1}, {"id": 10, "type": "gk", "text": "Why should HORIZON scouts be careful about pinging too frequently in unknown systems?", "options": ["Pinging costs fuel", "Pinging drains shields", "Each ping reveals your position to any nearby ship — too many pings in hostile space makes you a target", "Pinging damages the quantum drive"], "correct": 2}, {"id": 11, "type": "scenario", "text": "You are scouting 15km ahead of the fleet and discover a large derelict station near a known pirate route. It could be very valuable.", "scenario": "What do you do? Do you explore alone, wait, report it, or something else? Walk through your full decision making process."}, {"id": 12, "type": "scenario", "text": "During a route clearance op you detect a ship signature that matches no known friendly or hostile profile. It is not engaging but has been following you for several minutes.", "scenario": "What do you do? How do you handle the unknown contact and what do you report to fleet command?"}]};
+const DIV_COLORS={"VANGUARD": "#e84040", "HAUL": "#1fc8a0", "CORE": "#e87820", "CLAIM": "#c08b20", "PULSE": "#60c8ff", "HORIZON": "#4a9eff"};
+const DIV_ICONS={"VANGUARD":"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20680%20680%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22300%22%20fill%3D%22%2304070f%22/%3E%0A%3Cpolygon%20points%3D%22340%2C52%20576%2C188%20576%2C492%20340%2C628%20104%2C492%20104%2C188%22%20fill%3D%22none%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C76%20554%2C203%20554%2C469%20340%2C604%20126%2C469%20126%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%220.8%22%20opacity%3D%220.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C118%20514%2C232%20514%2C442%20340%2C562%20166%2C442%20166%2C232%22%20fill%3D%22%23060c18%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%2252%22%20x2%3D%22340%22%20y2%3D%2276%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22188%22%20x2%3D%22554%22%20y2%3D%22203%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22492%22%20x2%3D%22554%22%20y2%3D%22469%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22628%22%20x2%3D%22340%22%20y2%3D%22604%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22492%22%20x2%3D%22126%22%20y2%3D%22469%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22188%22%20x2%3D%22126%22%20y2%3D%22203%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%222%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22140%22%20fill%3D%22%2304070f%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22138%22%20fill%3D%22none%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%221%22/%3E%0A%3Cpolygon%20points%3D%22340%2C268%20404%2C304%20404%2C376%20340%2C412%20276%2C376%20276%2C304%22%20fill%3D%22%23091220%22%20stroke%3D%22%23e84040%22%20stroke-width%3D%221.5%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%23e84040%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23e8f4ff%22/%3E%0A%3Cpolygon%20points%3D%22202%2C332%20204%2C337%20210%2C337%20205%2C341%20207%2C347%20202%2C343%20197%2C347%20199%2C341%20194%2C337%20200%2C337%22%20fill%3D%22%23e84040%22/%3E%0A%3Cpolygon%20points%3D%22478%2C332%20480%2C337%20486%2C337%20481%2C341%20483%2C347%20478%2C343%20473%2C347%20475%2C341%20470%2C337%20476%2C337%22%20fill%3D%22%23e84040%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22308%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22328%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22321%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23e84040%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3EVANGUARD%3C/text%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22341%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23e8f4ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ESECOND%20FLEET%3C/text%3E%0A%3C/svg%3E",
+"HAUL":"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20680%20680%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22300%22%20fill%3D%22%2304070f%22/%3E%0A%3Cpolygon%20points%3D%22340%2C52%20576%2C188%20576%2C492%20340%2C628%20104%2C492%20104%2C188%22%20fill%3D%22none%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C76%20554%2C203%20554%2C469%20340%2C604%20126%2C469%20126%2C203%22%20fill%3D%22none%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%220.8%22%20opacity%3D%220.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C118%20514%2C232%20514%2C442%20340%2C562%20166%2C442%20166%2C232%22%20fill%3D%22%23060c18%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%2252%22%20x2%3D%22340%22%20y2%3D%2276%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22188%22%20x2%3D%22554%22%20y2%3D%22203%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22492%22%20x2%3D%22554%22%20y2%3D%22469%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22628%22%20x2%3D%22340%22%20y2%3D%22604%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22492%22%20x2%3D%22126%22%20y2%3D%22469%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22188%22%20x2%3D%22126%22%20y2%3D%22203%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%222%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22140%22%20fill%3D%22%2304070f%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22138%22%20fill%3D%22none%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%221%22/%3E%0A%3Cpolygon%20points%3D%22340%2C268%20404%2C304%20404%2C376%20340%2C412%20276%2C376%20276%2C304%22%20fill%3D%22%23091220%22%20stroke%3D%22%231fc8a0%22%20stroke-width%3D%221.5%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%231fc8a0%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23e8f4ff%22/%3E%0A%3Cpolygon%20points%3D%22202%2C332%20204%2C337%20210%2C337%20205%2C341%20207%2C347%20202%2C343%20197%2C347%20199%2C341%20194%2C337%20200%2C337%22%20fill%3D%22%231fc8a0%22/%3E%0A%3Cpolygon%20points%3D%22478%2C332%20480%2C337%20486%2C337%20481%2C341%20483%2C347%20478%2C343%20473%2C347%20475%2C341%20470%2C337%20476%2C337%22%20fill%3D%22%231fc8a0%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22308%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22328%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22321%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%231fc8a0%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3EHAUL%3C/text%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22341%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23e8f4ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ESECOND%20FLEET%3C/text%3E%0A%3C/svg%3E",
+"CORE":"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20680%20680%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22300%22%20fill%3D%22%2304070f%22/%3E%0A%3Cpolygon%20points%3D%22340%2C52%20576%2C188%20576%2C492%20340%2C628%20104%2C492%20104%2C188%22%20fill%3D%22none%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C76%20554%2C203%20554%2C469%20340%2C604%20126%2C469%20126%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%220.8%22%20opacity%3D%220.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C118%20514%2C232%20514%2C442%20340%2C562%20166%2C442%20166%2C232%22%20fill%3D%22%23060c18%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%2252%22%20x2%3D%22340%22%20y2%3D%2276%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22188%22%20x2%3D%22554%22%20y2%3D%22203%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22492%22%20x2%3D%22554%22%20y2%3D%22469%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22628%22%20x2%3D%22340%22%20y2%3D%22604%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22492%22%20x2%3D%22126%22%20y2%3D%22469%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22188%22%20x2%3D%22126%22%20y2%3D%22203%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%222%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22140%22%20fill%3D%22%2304070f%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22138%22%20fill%3D%22none%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%221%22/%3E%0A%3Cpolygon%20points%3D%22340%2C268%20404%2C304%20404%2C376%20340%2C412%20276%2C376%20276%2C304%22%20fill%3D%22%23091220%22%20stroke%3D%22%23e87820%22%20stroke-width%3D%221.5%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%23e87820%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23e8f4ff%22/%3E%0A%3Cpolygon%20points%3D%22202%2C332%20204%2C337%20210%2C337%20205%2C341%20207%2C347%20202%2C343%20197%2C347%20199%2C341%20194%2C337%20200%2C337%22%20fill%3D%22%23e87820%22/%3E%0A%3Cpolygon%20points%3D%22478%2C332%20480%2C337%20486%2C337%20481%2C341%20483%2C347%20478%2C343%20473%2C347%20475%2C341%20470%2C337%20476%2C337%22%20fill%3D%22%23e87820%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22308%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22328%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22321%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23e87820%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ECORE%3C/text%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22341%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23e8f4ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ESECOND%20FLEET%3C/text%3E%0A%3C/svg%3E",
+"CLAIM":"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20680%20680%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22300%22%20fill%3D%22%2304070f%22/%3E%0A%3Cpolygon%20points%3D%22340%2C52%20576%2C188%20576%2C492%20340%2C628%20104%2C492%20104%2C188%22%20fill%3D%22none%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C76%20554%2C203%20554%2C469%20340%2C604%20126%2C469%20126%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%220.8%22%20opacity%3D%220.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C118%20514%2C232%20514%2C442%20340%2C562%20166%2C442%20166%2C232%22%20fill%3D%22%23060c18%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%2252%22%20x2%3D%22340%22%20y2%3D%2276%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22188%22%20x2%3D%22554%22%20y2%3D%22203%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22492%22%20x2%3D%22554%22%20y2%3D%22469%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22628%22%20x2%3D%22340%22%20y2%3D%22604%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22492%22%20x2%3D%22126%22%20y2%3D%22469%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22188%22%20x2%3D%22126%22%20y2%3D%22203%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%222%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22140%22%20fill%3D%22%2304070f%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22138%22%20fill%3D%22none%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%221%22/%3E%0A%3Cpolygon%20points%3D%22340%2C268%20404%2C304%20404%2C376%20340%2C412%20276%2C376%20276%2C304%22%20fill%3D%22%23091220%22%20stroke%3D%22%23c08b20%22%20stroke-width%3D%221.5%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%23c08b20%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23e8f4ff%22/%3E%0A%3Cpolygon%20points%3D%22202%2C332%20204%2C337%20210%2C337%20205%2C341%20207%2C347%20202%2C343%20197%2C347%20199%2C341%20194%2C337%20200%2C337%22%20fill%3D%22%23c08b20%22/%3E%0A%3Cpolygon%20points%3D%22478%2C332%20480%2C337%20486%2C337%20481%2C341%20483%2C347%20478%2C343%20473%2C347%20475%2C341%20470%2C337%20476%2C337%22%20fill%3D%22%23c08b20%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22308%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22328%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22321%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23c08b20%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ECLAIM%3C/text%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22341%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23e8f4ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ESECOND%20FLEET%3C/text%3E%0A%3C/svg%3E",
+"PULSE":"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20680%20680%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22300%22%20fill%3D%22%2304070f%22/%3E%0A%3Cpolygon%20points%3D%22340%2C52%20576%2C188%20576%2C492%20340%2C628%20104%2C492%20104%2C188%22%20fill%3D%22none%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C76%20554%2C203%20554%2C469%20340%2C604%20126%2C469%20126%2C203%22%20fill%3D%22none%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%220.8%22%20opacity%3D%220.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C118%20514%2C232%20514%2C442%20340%2C562%20166%2C442%20166%2C232%22%20fill%3D%22%23060c18%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%2252%22%20x2%3D%22340%22%20y2%3D%2276%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22188%22%20x2%3D%22554%22%20y2%3D%22203%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22492%22%20x2%3D%22554%22%20y2%3D%22469%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22628%22%20x2%3D%22340%22%20y2%3D%22604%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22492%22%20x2%3D%22126%22%20y2%3D%22469%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22188%22%20x2%3D%22126%22%20y2%3D%22203%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%222%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22140%22%20fill%3D%22%2304070f%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22138%22%20fill%3D%22none%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%221%22/%3E%0A%3Cpolygon%20points%3D%22340%2C268%20404%2C304%20404%2C376%20340%2C412%20276%2C376%20276%2C304%22%20fill%3D%22%23091220%22%20stroke%3D%22%2360c8ff%22%20stroke-width%3D%221.5%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%2360c8ff%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23e8f4ff%22/%3E%0A%3Cpolygon%20points%3D%22202%2C332%20204%2C337%20210%2C337%20205%2C341%20207%2C347%20202%2C343%20197%2C347%20199%2C341%20194%2C337%20200%2C337%22%20fill%3D%22%2360c8ff%22/%3E%0A%3Cpolygon%20points%3D%22478%2C332%20480%2C337%20486%2C337%20481%2C341%20483%2C347%20478%2C343%20473%2C347%20475%2C341%20470%2C337%20476%2C337%22%20fill%3D%22%2360c8ff%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22308%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22328%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22321%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%2360c8ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3EPULSE%3C/text%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22341%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23e8f4ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ESECOND%20FLEET%3C/text%3E%0A%3C/svg%3E",
+"HORIZON":"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20680%20680%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22300%22%20fill%3D%22%2304070f%22/%3E%0A%3Cpolygon%20points%3D%22340%2C52%20576%2C188%20576%2C492%20340%2C628%20104%2C492%20104%2C188%22%20fill%3D%22none%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C76%20554%2C203%20554%2C469%20340%2C604%20126%2C469%20126%2C203%22%20fill%3D%22none%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%220.8%22%20opacity%3D%220.5%22/%3E%0A%3Cpolygon%20points%3D%22340%2C118%20514%2C232%20514%2C442%20340%2C562%20166%2C442%20166%2C232%22%20fill%3D%22%23060c18%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%2252%22%20x2%3D%22340%22%20y2%3D%2276%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22188%22%20x2%3D%22554%22%20y2%3D%22203%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22576%22%20y1%3D%22492%22%20x2%3D%22554%22%20y2%3D%22469%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22628%22%20x2%3D%22340%22%20y2%3D%22604%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22492%22%20x2%3D%22126%22%20y2%3D%22469%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222%22/%3E%0A%3Cline%20x1%3D%22104%22%20y1%3D%22188%22%20x2%3D%22126%22%20y2%3D%22203%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%222%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22140%22%20fill%3D%22%2304070f%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%22138%22%20fill%3D%22none%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%221%22/%3E%0A%3Cpolygon%20points%3D%22340%2C268%20404%2C304%20404%2C376%20340%2C412%20276%2C376%20276%2C304%22%20fill%3D%22%23091220%22%20stroke%3D%22%234a9eff%22%20stroke-width%3D%221.5%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%234a9eff%22/%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23e8f4ff%22/%3E%0A%3Cpolygon%20points%3D%22202%2C332%20204%2C337%20210%2C337%20205%2C341%20207%2C347%20202%2C343%20197%2C347%20199%2C341%20194%2C337%20200%2C337%22%20fill%3D%22%234a9eff%22/%3E%0A%3Cpolygon%20points%3D%22478%2C332%20480%2C337%20486%2C337%20481%2C341%20483%2C347%20478%2C343%20473%2C347%20475%2C341%20470%2C337%20476%2C337%22%20fill%3D%22%234a9eff%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22308%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Crect%20x%3D%22252%22%20y%3D%22328%22%20width%3D%22176%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2304070f%22%20opacity%3D%220.9%22/%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22321%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%234a9eff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3EHORIZON%3C/text%3E%0A%3Ctext%20x%3D%22340%22%20y%3D%22341%22%20font-family%3D%22%27Barlow%20Condensed%27%2C%27Arial%20Narrow%27%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23e8f4ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3ESECOND%20FLEET%3C/text%3E%0A%3C/svg%3E"};
 const ADMIN_PASS='captainram';
-let callsign='',answers={};
+const EXAM_ID='RHL-ACM-2956-D';
+const DIV_SUBS={VANGUARD:'Combat & Security',HAUL:'Logistics & Cargo',CORE:'Engineering & Repair',CLAIM:'Mining & Resources',PULSE:'Medical & Rescue',HORIZON:'Exploration & Scout'};
+let callsign='',selectedDiv='',QUESTIONS=[],answers={};
 
-function checkCS(){document.getElementById('btn-start').disabled=document.getElementById('cs-inp').value.trim().length<2;}
-function startExam(){callsign=document.getElementById('cs-inp').value.trim();if(callsign.length<2)return;document.getElementById('gate').style.display='none';document.getElementById('progress-wrap').style.display='block';document.getElementById('exam').style.display='block';renderQ(0);}
+window.addEventListener('load',()=>{
+  // Build division cards
+  const grid=document.getElementById('div-grid');
+  Object.keys(DIV_COLORS).forEach(div=>{
+    const card=document.createElement('div');
+    card.className='div-card';
+    card.innerHTML='<div class="div-icon"><img src="'+DIV_ICONS[div]+'" style="width:48px;height:48px;display:block;margin:0 auto;"/></div>'
+      +'<div class="div-name">'+div+'</div>'
+      +'<div class="div-sub">'+DIV_SUBS[div]+'</div>';
+    card.onclick=()=>selectDiv(card,div);
+    grid.appendChild(card);
+  });
+  // Admin
+  if(window.location.href.indexOf('admin')!==-1) buildAdminPanel();
+});
+
+function buildAdminPanel(){
+  const wrap=document.getElementById('admin-wrap');
+  if(!wrap)return;
+  const d=document.createElement('div');
+  d.style.cssText='margin-top:60px;background:#060c18;border:1px solid rgba(232,64,64,0.2);padding:32px;';
+  d.innerHTML='<div class="admin-title">&#11041; Admiral Panel — R→T Division Exams</div>'
+    +'<div class="admin-sub">All Recruit to Trainee division exam submissions.</div>'
+    +'<div id="alog" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">'
+    +'<input class="inp" id="apass" type="password" placeholder="Admin password..." style="max-width:280px;text-transform:none;"/>'
+    +'<button class="btn-admin-login" onclick="aLogin()">Unlock Panel</button></div>'
+    +'<div id="adiv-filter" style="display:none;gap:6px;margin-bottom:16px;flex-wrap:wrap;"></div>'
+    +'<div id="asubs"></div>';
+  wrap.appendChild(d);
+  const filt=d.querySelector('#adiv-filter');
+  ['All','VANGUARD','HAUL','CORE','CLAIM','PULSE','HORIZON'].forEach((dv,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=dv;
+    btn.style.cssText='background:transparent;color:var(--text3);border:1px solid var(--text4);font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;cursor:pointer;';
+    if(i===0)btn.style.color='var(--cyan)';
+    btn.onclick=()=>filterDiv2(dv,btn);
+    filt.appendChild(btn);
+  });
+}
+
+function selectDiv(el,div){
+  document.querySelectorAll('.div-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDiv=div;
+  const col=DIV_COLORS[div];
+  document.documentElement.style.setProperty('--div',col);
+  const r=parseInt(col.slice(1,3),16),g=parseInt(col.slice(3,5),16),b=parseInt(col.slice(5,7),16);
+  document.documentElement.style.setProperty('--div-d',`rgba(${r},${g},${b},0.12)`);
+  document.getElementById('title-div').textContent=div;
+  document.getElementById('nav-tag').textContent='&#11041; R→T · '+div+' Division Exam';
+  document.getElementById('exam-tag').textContent='Second Fleet Academy · '+div+' Division';
+  document.getElementById('btn-start').textContent='Begin '+div+' Examination →';
+  document.getElementById('btn-start').disabled=document.getElementById('cs-inp').value.trim().length<2;
+}
+
+function checkGate(){
+  const cs=document.getElementById('cs-inp').value.trim();
+  if(selectedDiv) document.getElementById('btn-start').disabled=cs.length<2;
+}
+
+function startExam(){
+  callsign=document.getElementById('cs-inp').value.trim();
+  if(callsign.length<2||!selectedDiv)return;
+  QUESTIONS=ALL_QUESTIONS[selectedDiv]||[];
+  document.getElementById('gate').style.display='none';
+  document.getElementById('progress-wrap').style.display='block';
+  document.getElementById('exam').style.display='block';
+  renderQ(0);
+}
 
 function renderQ(idx){
   const q=QUESTIONS[idx];
   const pct=Math.round(idx/QUESTIONS.length*100);
   document.getElementById('prog-fill').style.width=pct+'%';
   document.getElementById('prog-pct').textContent=pct+'%';
-  document.getElementById('prog-lbl').textContent='Question '+(idx+1)+' of '+QUESTIONS.length;
+  document.getElementById('prog-lbl').textContent='Question '+(idx+1)+' of '+QUESTIONS.length+' · '+selectedDiv;
   const isLast=idx===QUESTIONS.length-1;
   let html='';
   if(q.type==='mc'||q.type==='gk'){
     const saved=answers[q.id]!==undefined?answers[q.id].answer:null;
     const label=q.type==='gk'?'Game Knowledge':'Multiple Choice';
     const cls=q.type==='gk'?'gk':'mc';
-    html='<div class="question-block active"><div class="q-number">Question '+(idx+1)+' of '+QUESTIONS.length+'</div>'
-      +'<div class="q-type-tag '+cls+'">'+label+'</div>'
-      +'<div class="q-text">'+q.text+'</div>'
+    html='<div class="question-block active"><div class="q-number">Question '+(idx+1)+' of '+QUESTIONS.length+' · '+selectedDiv+'</div>'
+      +'<div class="q-type-tag '+cls+'">'+label+'</div><div class="q-text">'+q.text+'</div>'
       +'<div class="options" id="opts-'+idx+'">'
-      +q.options.map((o,i)=>'<div class="option'+(saved===i?' selected':'')+'" onclick="pick('+idx+','+i+')" id="o-'+idx+'-'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span><span class="option-text">'+o+'</span></div>').join('')
+      +q.options.map((o,i)=>'<div class="option'+(saved===i?' selected':'')+'" onclick="pick('+idx+','+i+')"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span><span class="option-text">'+o+'</span></div>').join('')
       +'</div><div class="q-nav">'
       +'<button class="btn-nav" onclick="goQ('+(idx-1)+')" '+(idx===0?'disabled':'')+'>&#8592; Back</button>'
       +'<span class="q-counter">'+(idx+1)+' / '+QUESTIONS.length+'</span>'
       +'<button class="btn-next" id="bn-'+idx+'" onclick="goQ('+(idx+1)+')" '+(saved===null?'disabled':'')+'>'+(isLast?'Review &#8594;':'Next &#8594;')+'</button>'
       +'</div></div>';
-  } else {
+  }else{
     const saved=answers[q.id]!==undefined?answers[q.id].answer:'';
-    html='<div class="question-block active"><div class="q-number">Question '+(idx+1)+' of '+QUESTIONS.length+'</div>'
-      +'<div class="q-type-tag sc">Scenario</div>'
-      +'<div class="q-text">'+q.text+'</div>'
+    html='<div class="question-block active"><div class="q-number">Question '+(idx+1)+' of '+QUESTIONS.length+' · '+selectedDiv+'</div>'
+      +'<div class="q-type-tag sc">Scenario</div><div class="q-text">'+q.text+'</div>'
       +'<div class="q-scenario"><strong style="color:var(--cyan)">Situation:</strong> '+q.scenario+'</div>'
       +'<textarea class="scenario-textarea" id="sc-'+idx+'" placeholder="Write your response here..." oninput="onSC('+idx+',this)" maxlength="600">'+saved+'</textarea>'
       +'<div class="char-count" id="cc-'+idx+'">'+saved.length+' / 600</div>'
@@ -215,23 +279,21 @@ function showReview(){
   document.getElementById('exam').style.display='none';
   document.getElementById('prog-fill').style.width='100%';
   document.getElementById('prog-pct').textContent='100%';
-  document.getElementById('prog-lbl').textContent='Review your answers';
+  document.getElementById('prog-lbl').textContent='Review · '+selectedDiv;
   const el=document.getElementById('review');el.style.display='block';
   let html='<div class="review-header"><div class="review-title">Review Your Answers</div>'
-    +'<div class="review-sub">Check answers before submitting. Only written scenario responses can be edited. MC and Game Knowledge answers are locked. Results revealed by Admiral via Discord.</div></div>';
+    +'<div class="review-sub">Scenario responses can still be edited. MC and GK answers are locked. Results reviewed by Admiral via Discord.</div></div>';
   QUESTIONS.forEach((q,idx)=>{
-    const ans=answers[q.id];
-    let disp='',cls='';
-    if(!ans)disp='<span style="color:var(--red)">&#9888; Not answered</span>';
+    const ans=answers[q.id];let disp='',cls='';
+    if(!ans)disp='<span style="color:var(--red)">Not answered</span>';
     else if(q.type==='scenario'){disp=ans.answer||'No response';cls='sc-ans';}
     else disp=String.fromCharCode(65+ans.answer)+'. '+ans.answerText;
-    const edit=q.type==='scenario'?'<button class="btn-nav" style="margin-top:10px;font-size:10px;" onclick="editQ('+idx+')">&#9999; Edit Response</button>':'<div style="font-size:10px;color:var(--text4);margin-top:8px;">MC answers cannot be changed.</div>';
-    html+='<div class="review-item"><div class="review-q">Q'+(idx+1)+' &#xB7; '+(q.type==='gk'?'Game Knowledge':q.type==='mc'?'Multiple Choice':'Scenario')+'</div>'
-      +'<div class="review-question">'+q.text+'</div>'
-      +'<div class="review-answer '+cls+'">'+disp+'</div>'+edit+'</div>';
+    const edit=q.type==='scenario'?'<button class="btn-nav" style="margin-top:10px;font-size:10px;" onclick="editQ('+idx+')">&#9999; Edit</button>':'<div style="font-size:10px;color:var(--text4);margin-top:6px;">MC cannot be changed.</div>';
+    html+='<div class="review-item"><div class="review-q">Q'+(idx+1)+' · '+(q.type==='gk'?'Game Knowledge':q.type==='mc'?'Multiple Choice':'Scenario')+' · '+selectedDiv+'</div>'
+      +'<div class="review-question">'+q.text+'</div><div class="review-answer '+cls+'">'+disp+'</div>'+edit+'</div>';
   });
   const ok=QUESTIONS.every(q=>answers[q.id]&&(q.type==='scenario'?answers[q.id].answer.length>=20:true));
-  html+='<button class="btn-submit" id="btn-sub" onclick="submitExam()" '+(ok?'':'disabled')+'>'+(ok?'&#11041; Submit Exam to Admiral &#8594;':'&#9888; Answer All Questions Before Submitting')+'</button>';
+  html+='<button class="btn-submit" id="btn-sub" onclick="submitExam()" '+(ok?'':'disabled')+'>'+(ok?'&#11041; Submit Exam to Admiral &#8594;':'&#9888; Answer All Questions First')+'</button>';
   el.innerHTML=html;
 }
 
@@ -241,182 +303,167 @@ async function submitExam(){
   const btn=document.getElementById('btn-sub');btn.disabled=true;btn.textContent='Submitting...';
   const gradable=QUESTIONS.filter(q=>q.type==='mc'||q.type==='gk');
   const correct=gradable.filter(q=>answers[q.id]&&answers[q.id].correct).length;
-  const data={callsign,date:new Date().toISOString(),dateFormatted:new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),exam:'Recruit to Trainee - '+DIVISION,examId:EXAM_ID,division:DIVISION,mcScore:correct+'/'+gradable.length,answers:JSON.stringify(QUESTIONS.map(q=>({id:q.id,question:q.text,type:q.type,answerText:answers[q.id]?(q.type==='scenario'?answers[q.id].answer:answers[q.id].answerText):null,correct:answers[q.id]?answers[q.id].correct:null}))),status:'pending',promoted:false};
-  try{const id=await fsAdd('exam_submissions',data);document.getElementById('review').style.display='none';document.getElementById('submitted').style.display='block';document.getElementById('sub-id').textContent='Submission ID: '+id;}
-  catch(e){btn.disabled=false;btn.textContent='Submit Failed - Try Again';console.error(e);}
+  const data={callsign,date:new Date().toISOString(),dateFormatted:new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),exam:'Recruit to Trainee - '+selectedDiv+' Division',examId:EXAM_ID+'-'+selectedDiv,division:selectedDiv,mcScore:correct+'/'+gradable.length,answers:JSON.stringify(QUESTIONS.map(q=>({id:q.id,question:q.text,type:q.type,answerText:answers[q.id]?(q.type==='scenario'?answers[q.id].answer:answers[q.id].answerText):null,correct:answers[q.id]?answers[q.id].correct:null}))),status:'pending',promoted:false};
+  try{const id=await fsAdd('exam_submissions',data);document.getElementById('review').style.display='none';document.getElementById('submitted').style.display='block';document.getElementById('sub-msg').textContent='Your '+selectedDiv+' division exam has been submitted to the Admiral for review. You will be notified via Discord.';document.getElementById('sub-id').textContent='Submission ID: '+id;}
+  catch(e){btn.disabled=false;btn.textContent='Submit Failed - Try Again';}
 }
 
-window.addEventListener('load',()=>{
-  if(window.location.search.includes('admin')){
-    document.getElementById('admin-wrap').innerHTML=
-      '<div style="margin-top:60px;background:#060c18;border:1px solid rgba(232,64,64,0.2);padding:32px;">'
-      +'<div class="admin-title">&#11041; Admiral Review Panel &#x2014; '+DIVISION+'</div>'
-      +'<div class="admin-sub">Showing '+DIVISION+' division submissions only.</div>'
-      +'<div style="display:flex;gap:10px;margin-bottom:20px;" id="alog">'
-      +'<input class="inp" id="apass" type="password" placeholder="Admin password..." style="max-width:300px;text-transform:none;"/>'
-      +'<button class="btn-admin-login" onclick="aLogin()">Unlock Panel</button></div>'
-      +'<div id="asubs"></div></div>';
-  }
-});
+function aLogin(){const p=document.getElementById('apass').value;if(p===ADMIN_PASS){document.getElementById('alog').style.display='none';document.getElementById('adiv-filter').style.display='flex';loadSubs();}else{document.getElementById('apass').style.borderColor='var(--red)';setTimeout(()=>document.getElementById('apass').style.borderColor='',1500);}}
 
-function aLogin(){const p=document.getElementById('apass').value;if(p===ADMIN_PASS){document.getElementById('alog').style.display='none';loadSubs();}else{document.getElementById('apass').style.borderColor='var(--red)';setTimeout(()=>document.getElementById('apass').style.borderColor='',1500);}}
-
+let allSubs=[],divFilter='All';
 async function loadSubs(){
   const el=document.getElementById('asubs');
   el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:16px;">Loading...</div>';
   try{
     const all=await fsGet('exam_submissions');
-    const docs=all.filter(d=>d.division===DIVISION).sort((a,b)=>new Date(b.date)-new Date(a.date));
-    if(!docs.length){el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:16px;">No submissions yet.</div>';return;}
-    el.innerHTML=docs.map(d=>{
-      const parts=(d.mcScore||'0/10').split('/');
-      const pct=Math.round(parseInt(parts[0])/parseInt(parts[1])*100);
-      let ans=[];try{ans=JSON.parse(d.answers||'[]');}catch(e){}
-      return '<div class="submission-card" id="sc-'+d.id+'">'
-        +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;flex-wrap:wrap;">'
-        +'<div><div class="sub-callsign">'+(d.callsign||'')+'</div><div class="sub-date">'+(d.dateFormatted||'')+' &#xB7; '+DIVISION+'</div></div>'
-        +'<div><div style="font-family:var(--display);font-size:18px;font-weight:700;" class="'+(pct>=70?'pass':'review-score')+'">MC+GK: '+d.mcScore+' ('+pct+'%)</div>'
-        +'<div style="font-size:10px;color:var(--text3);margin-top:4px;">Status: '+(d.promoted?'&#10003; Promoted':d.status||'pending')+'</div></div></div>'
-        +'<div style="margin-bottom:14px;">'+ans.map(a=>'<div style="display:flex;flex-direction:column;gap:3px;padding:7px 0;border-bottom:1px solid var(--text4);">'
-          +'<div style="font-size:10px;color:var(--text3);">Q'+a.id+' ['+( a.type==='gk'?'GK':a.type==='mc'?'MC':'SC')+'] '+a.question+'</div>'
-          +'<div style="font-size:12px;padding-left:16px;" class="'+(a.type==='scenario'?'scenario-ans':a.correct?'correct':'wrong')+'">'
-          +'&#8594; '+(a.answerText||'No answer')+(a.type!=='scenario'?(a.correct?' &#10003;':' &#10007;'):'')+'</div></div>').join('')+'</div>'
-        +(!d.promoted
-          ?'<div style="display:flex;gap:8px;flex-wrap:wrap;">'
-            +'<button class="btn-promote" onclick="approve(this.dataset.id,this.dataset.cs,this.dataset.score,this.dataset.date)" data-id="'+d.id+'" data-cs="'+d.callsign+'" data-score="'+d.mcScore+'" data-date="'+(d.dateFormatted||'')+'">✓ Approve — Promote to Trainee</button>'
-            +'<button class="btn-promote" style="background:var(--red);color:var(--white);" onclick="reject(this.dataset.id,this.dataset.cs)" data-id="'+d.id+'" data-cs="'+d.callsign+'">✗ Reject</button></div>'
-          :'<div style="font-size:11px;color:var(--green);margin-top:8px;">&#10003; Promoted to Trainee</div>')
-        +'</div>';
-    }).join('');
+    allSubs=all.filter(d=>d.examId&&d.examId.startsWith(EXAM_ID)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+    renderSubs();
   }catch(e){el.innerHTML='<div style="font-size:12px;color:var(--red);padding:16px;">Error: '+e.message+'</div>';}
 }
 
-async function approve(id,cs,score,date){
-  if(!confirm('Approve and promote '+cs+' to Trainee ('+DIVISION+')?'))return;
-  // Open window immediately before await to avoid popup blocker
-  const win=showCard(cs,score,date);
-  try{
-    await fsPatch('exam_submissions',id,{promoted:true,status:'approved'});
-    await fsPatch('members',cs,{academyRank:'Trainee',division:DIVISION});
-    const card=document.getElementById('sc-'+id);
-    if(card){card.style.opacity='0';setTimeout(()=>card.remove(),400);}
-  }catch(e){alert('Firestore error: '+e.message);}
-}
-async function reject(id,cs){
-  if(!confirm('Reject '+cs+"'s submission?"))return;
-  // Open window immediately before await to avoid popup blocker
-  const win=showFail(cs);
-  try{
-    await fsPatch('exam_submissions',id,{status:'rejected'});
-    const card=document.getElementById('sc-'+id);
-    if(card){card.style.opacity='0';setTimeout(()=>card.remove(),400);}
-  }catch(e){alert('Firestore error: '+e.message);}
+function filterDiv2(div,btn){
+  divFilter=div;
+  document.querySelectorAll('#adiv-filter button').forEach(b=>b.style.color='var(--text3)');
+  btn.style.color='var(--cyan)';
+  renderSubs();
 }
 
-function showCard(cs,score,date){
+function renderSubs(){
+  const el=document.getElementById('asubs');
+  const docs=divFilter==='All'?allSubs:allSubs.filter(d=>d.division===divFilter);
+  if(!docs.length){el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:16px;">No submissions found.</div>';return;}
+  el.innerHTML=docs.map(d=>{
+    const parts=(d.mcScore||'0/10').split('/');
+    const pct=Math.round(parseInt(parts[0])/parseInt(parts[1])*100);
+    const col=DIV_COLORS[d.division]||'#00c8ff';
+    let ans=[];try{ans=JSON.parse(d.answers||'[]');}catch(e){}
+    return '<div class="submission-card" id="sc-'+d.id+'">'
+      +'<div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap;">'
+      +'<div><div style="font-family:var(--display);font-size:18px;font-weight:700;text-transform:uppercase;">'+(d.callsign||'')+'</div>'
+      +'<div style="font-size:10px;color:var(--text3);">'+(d.dateFormatted||'')+' · <span style="color:'+col+'">'+d.division+'</span></div></div>'
+      +'<div><div style="font-family:var(--display);font-size:16px;font-weight:700;" class="'+(pct>=70?'pass':'review-score')+'">MC+GK: '+d.mcScore+' ('+pct+'%)</div>'
+      +'<div style="font-size:10px;color:var(--text3);margin-top:3px;">'+(d.promoted?'✓ Promoted':d.status||'pending')+'</div></div></div>'
+      +'<div style="margin-bottom:12px;">'+ans.map(a=>'<div style="display:flex;flex-direction:column;gap:3px;padding:6px 0;border-bottom:1px solid var(--text4);">'
+        +'<div style="font-size:10px;color:var(--text3);">Q'+a.id+' ['+(a.type==='gk'?'GK':a.type==='mc'?'MC':'SC')+'] '+a.question+'</div>'
+        +'<div style="font-size:12px;padding-left:14px;" class="'+(a.type==='scenario'?'scenario-ans':a.correct?'correct':'wrong')+'">&#8594; '+(a.answerText||'No answer')+(a.type!=='scenario'?(a.correct?' ✓':' ✗'):'')+'</div></div>').join('')+'</div>'
+      +(!d.promoted
+        ?'<div style="display:flex;gap:8px;flex-wrap:wrap;">'
+          +'<button class="btn-promote" onclick="approve(this)" data-id="'+d.id+'" data-cs="'+d.callsign+'" data-div="'+(d.division||'')+'" data-score="'+d.mcScore+'" data-date="'+(d.dateFormatted||'')+'">✓ Approve — Promote to Trainee</button>'
+          +'<button class="btn-promote" style="background:var(--red);color:var(--white);" onclick="reject(this)" data-id="'+d.id+'" data-cs="'+d.callsign+'" data-div="'+(d.division||'')+'">✗ Reject</button></div>'
+        :'<div style="font-size:11px;color:var(--green);margin-top:8px;">✓ Promoted to Trainee</div>')
+      +'</div>';
+  }).join('');
+}
+
+function rgb(hex){return parseInt(hex.slice(1,3),16)+','+parseInt(hex.slice(3,5),16)+','+parseInt(hex.slice(5,7),16);}
+
+async function approve(btn){
+  const id=btn.dataset.id,cs=btn.dataset.cs,div=btn.dataset.div,score=btn.dataset.score,date=btn.dataset.date;
+  if(!confirm('Approve and promote '+cs+' to Trainee ('+div+')?'))return;
+  const col=DIV_COLORS[div]||'#00c8ff';
+  showCard(cs,div,col,score,date);
+  try{await fsPatch('exam_submissions',id,{promoted:true,status:'approved'});await fsPatch('members',cs,{academyRank:'Trainee',division:div});const card=document.getElementById('sc-'+id);if(card){card.style.opacity='0';setTimeout(()=>card.remove(),400);}}catch(e){alert('Error: '+e.message);}
+}
+async function reject(btn){
+  const id=btn.dataset.id,cs=btn.dataset.cs,div=btn.dataset.div;
+  if(!confirm('Reject '+cs+"'s submission?"))return;
+  const col=DIV_COLORS[div]||'#00c8ff';
+  showFail(cs,div,col);
+  try{await fsPatch('exam_submissions',id,{status:'rejected'});const card=document.getElementById('sc-'+id);if(card){card.style.opacity='0';setTimeout(()=>card.remove(),400);}}catch(e){alert('Error: '+e.message);}
+}
+
+function showCard(cs,div,col,score,date){
   const yr=new Date().getFullYear();
-  const w=window.open('','_blank','width=720,height=680');
-  if(!w){alert('Please allow popups for this site to see the report card.');return null;}
+  const w=window.open('','_blank','width=720,height=660');
   w.document.write('<!DOCTYPE html><html><head><title>RAM Promotion</title>'
     +'<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>'
     +'<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>'
     +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#04070f;color:#e8f4ff;font-family:"Share Tech Mono",monospace;padding:40px;}'
-    +'#card{background:#04070f;background-image:linear-gradient(rgba(0,180,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.03) 1px,transparent 1px);background-size:40px 40px;border:1px solid rgba(31,200,160,0.3);padding:36px;max-width:620px;margin:0 auto;position:relative;}'
-    +'#card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00c8ff,#1fc8a0,#00c8ff);}'
-    +'.tag{font-size:9px;letter-spacing:0.3em;color:#00c8ff;text-transform:uppercase;margin-bottom:14px;}'
-    +'.title{font-family:"Barlow Condensed",sans-serif;font-size:52px;font-weight:700;text-transform:uppercase;color:#1fc8a0;line-height:1;margin-bottom:6px;}'
+    +'#card{background:#04070f;border:1px solid rgba('+rgb(col)+',0.35);padding:36px;max-width:620px;margin:0 auto;position:relative;}'
+    +'#card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:'+col+';}'
+    +'.tag{font-size:9px;letter-spacing:0.3em;color:'+col+';text-transform:uppercase;margin-bottom:14px;}'
+    +'.title{font-family:"Barlow Condensed",sans-serif;font-size:52px;font-weight:700;text-transform:uppercase;color:'+col+';line-height:1;margin-bottom:6px;}'
     +'.sub{font-size:11px;color:#4a7aaa;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:28px;}'
-    +'.div1{height:1px;background:rgba(31,200,160,0.2);margin:20px 0;}'
+    +'.hr{height:1px;background:rgba('+rgb(col)+',0.2);margin:20px 0;}'
     +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:20px;}'
-    +'.field{background:#091220;border:1px solid rgba(0,200,255,0.1);padding:14px 16px;}'
-    +'.fl{font-size:8px;letter-spacing:0.25em;color:#3a6080;text-transform:uppercase;margin-bottom:5px;}'
-    +'.fv{font-size:15px;color:#e8f4ff;} .g{color:#1fc8a0;} .c{color:#00c8ff;} .d{color:#60c8ff;}'
-    +'.seal{text-align:center;padding:20px;background:#060c18;border:1px solid rgba(31,200,160,0.15);margin-bottom:20px;}'
-    +'.si{font-size:32px;margin-bottom:8px;} .st{font-size:10px;letter-spacing:0.18em;color:#2a6a50;text-transform:uppercase;line-height:2;}'
-    +'.fb{display:flex;justify-content:space-between;} .ft{font-size:9px;color:#1a3a2a;letter-spacing:0.15em;text-transform:uppercase;}'
+    +'.field{background:#091220;border:1px solid rgba('+rgb(col)+',0.1);padding:14px 16px;}'
+    +'.fl{font-size:8px;letter-spacing:0.25em;color:#1a3030;text-transform:uppercase;margin-bottom:5px;}'
+    +'.fv{font-size:15px;color:#e8f4ff;} .d{color:'+col+';} .c{color:#00c8ff;} .g{color:#1fc8a0;}'
+    +'.seal{text-align:center;padding:20px;background:#060c18;border:1px solid rgba('+rgb(col)+',0.12);margin-bottom:20px;}'
+    +'.si{font-size:32px;margin-bottom:8px;} .st{font-size:10px;letter-spacing:0.18em;color:#102020;text-transform:uppercase;line-height:2;}'
+    +'.fb{display:flex;justify-content:space-between;} .ft{font-size:9px;color:#0a1a1a;letter-spacing:0.15em;text-transform:uppercase;}'
     +'.bw{max-width:620px;margin:20px auto 0;display:flex;gap:10px;}'
     +'.btn{border:none;font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:11px 20px;cursor:pointer;flex:1;}'
-    +'.bc{background:#1fc8a0;color:#04070f;} .bd{background:#00c8ff;color:#04070f;}'
-    +'.db{max-width:620px;margin:16px auto 0;background:#060c18;border:1px solid rgba(0,200,255,0.15);border-left:3px solid #00c8ff;padding:20px;}'
-    +'.dl{font-size:9px;letter-spacing:0.2em;color:#00c8ff;text-transform:uppercase;margin-bottom:12px;}'
-    +'.dm{font-size:12px;color:#8ab8d8;line-height:2;white-space:pre-line;}</style></head><body>'
-    +'<div id="card">'
-    +'<div class="tag">&#9001; RAM Space Industries &#xB7; Second Fleet Academy &#xB7; Official Record</div>'
+    +'.bc{background:'+col+';color:#04070f;} .bd{background:#00c8ff;color:#04070f;}'
+    +'.db{max-width:620px;margin:16px auto 0;background:#060c18;border-left:3px solid '+col+';padding:20px;}'
+    +'.dl{font-size:9px;letter-spacing:0.2em;color:'+col+';text-transform:uppercase;margin-bottom:12px;}'
+    +'.dm{font-size:12px;color:#8ab8d8;line-height:2;white-space:pre-line;}'
+    +'</style></head><body>'
+    +'<div id="card"><div class="tag">&#9001; RAM Space Industries &#xB7; Second Fleet Academy &#xB7; Official Record</div>'
     +'<div class="title">Promotion<br>Approved</div>'
-    +'<div class="sub">Recruit to Trainee &#xB7; '+DIVISION+' Division Examination</div>'
-    +'<div class="div1"></div>'
+    +'<div class="sub">Recruit to Trainee &#xB7; '+div+' Division</div>'
+    +'<div class="hr"></div>'
     +'<div class="grid">'
     +'<div class="field"><div class="fl">Callsign</div><div class="fv c">'+cs+'</div></div>'
-    +'<div class="field"><div class="fl">New Rank</div><div class="fv g">&#9001; Trainee</div></div>'
-    +'<div class="field"><div class="fl">Division</div><div class="fv d">'+DIVISION+'</div></div>'
-    +'<div class="field"><div class="fl">MC+GK Score</div><div class="fv g">'+score+'</div></div>'
+    +'<div class="field"><div class="fl">New Academy Rank</div><div class="fv g">&#9001; Trainee</div></div>'
+    +'<div class="field"><div class="fl">Division</div><div class="fv d">'+div+'</div></div>'
+    +'<div class="field"><div class="fl">MC+GK Score</div><div class="fv d">'+score+'</div></div>'
     +'<div class="field"><div class="fl">Date</div><div class="fv" style="font-size:12px;">'+date+'</div></div>'
     +'<div class="field"><div class="fl">Approved By</div><div class="fv" style="font-size:12px;">CAPTAINRAM - Admiral</div></div>'
     +'</div>'
     +'<div class="seal"><div class="si">&#9001;</div>'
-    +'<div class="st">This document certifies that the above cadet has successfully passed<br>the Recruit to Trainee '+DIVISION+' Division examination<br>and is hereby promoted by order of the Admiral.<br>RAM Space Industries &#xB7; Founded in the Verse</div></div>'
-    +'<div class="fb"><div class="ft">Second Fleet Academy &#xB7; '+yr+'</div><div class="ft">'+EXAM_ID+'</div></div>'
+    +'<div class="st">This document certifies that the above Recruit has successfully passed<br>the Recruit to Trainee '+div+' Division examination<br>and is hereby promoted to Trainee by order of the Admiral.<br>RAM Space Industries &#xB7; Founded in the Verse</div></div>'
+    +'<div class="fb"><div class="ft">Second Fleet Academy &#xB7; '+yr+'</div><div class="ft">RHL-ACM-2956-D</div></div>'
     +'</div>'
     +'<div class="bw">'
     +'<button class="btn bc" id="bcp" onclick="cp()">Copy Discord Message</button>'
-    +'<button class="btn bd" id="bdl" onclick="dl()">Download Report Card PNG</button>'
+    +'<button class="btn bd" id="bdl" onclick="dl()">Download Card PNG</button>'
     +'</div>'
     +'<div class="db"><div class="dl">Discord Message</div>'
-    +'<div class="dm" id="dm">RAM SPACE INDUSTRIES - ACADEMY PROMOTION NOTICE\n\nCallsign: '+cs+'\nExam: Recruit to Trainee - '+DIVISION+' Division\nResult: APPROVED\nNew Rank: Trainee\nDivision: '+DIVISION+'\nDate: '+date+'\nApproved By: CAPTAINRAM - Admiral\n\nCongratulations, '+cs+'. Your Recruit to Trainee '+DIVISION+' Division exam has been reviewed and approved by the Admiral.\n\nYour next steps:\n- Join 3 ops and earn at least 10 points each\n- Formally select '+DIVISION+' as your primary division\n- Pass the Trainee to Cadet exam\n\nWell done. Keep it up.\n\nRAM Space Industries - Founded in the Verse\n'+EXAM_ID+'</div></div>'
-    +'<script>function cp(){navigator.clipboard.writeText(document.getElementById("dm").innerText).then(()=>{document.getElementById("bcp").textContent="Copied!";setTimeout(()=>document.getElementById("bcp").textContent="Copy Discord Message",2000);});}'
-    +'function dl(){const b=document.getElementById("bdl");b.textContent="Generating...";b.disabled=true;html2canvas(document.getElementById("card"),{backgroundColor:"#04070f",scale:2,useCORS:true,logging:false}).then(c=>{const a=document.createElement("a");a.download="RAM-Promotion-'+cs+'-'+div_name+'-Trainee.png";a.href=c.toDataURL("image/png");a.click();b.textContent="Downloaded!";b.disabled=false;setTimeout(()=>b.textContent="Download Report Card PNG",2000);});}'
-    +'<\/script></body></html>');
-  w.document.close();
-  return w;
+    +'<div class="dm" id="dm">RAM SPACE INDUSTRIES - ACADEMY PROMOTION NOTICE\n\nCallsign: '+cs+'\nExam: Recruit to Trainee - '+div+' Division\nResult: APPROVED\nNew Academy Rank: Trainee\nDivision: '+div+'\nDate: '+date+'\nApproved By: CAPTAINRAM - Admiral\n\nCongratulations, '+cs+'. Your Recruit to Trainee '+div+' Division exam has been reviewed and approved by the Admiral.\n\nYour next steps:\n- Join 3 ops and earn at least 10 points each\n- Formally select '+div+' as your primary division\n- Pass the Trainee to Cadet exam\n\nWell done. Keep it up.\n\nRAM Space Industries - Founded in the Verse\nRHL-ACM-2956-D</div></div>'
+    +'<script>function cp(){navigator.clipboard.writeText(document.getElementById("dm").innerText).then(()=>{document.getElementById("bcp").textContent="Copied!";setTimeout(()=>document.getElementById("bcp").textContent="Copy Discord Message",2000);});}function dl(){const b=document.getElementById("bdl");b.textContent="Generating...";b.disabled=true;html2canvas(document.getElementById("card"),{backgroundColor:"#04070f",scale:2,useCORS:true,logging:false}).then(c=>{const a=document.createElement("a");a.download="RAM-R2T-'+cs+'-'+div+'-Trainee.png";a.href=c.toDataURL("image/png");a.click();b.textContent="Downloaded!";b.disabled=false;setTimeout(()=>b.textContent="Download Card PNG",2000);});}<\/script></body></html>');w.document.close();
 }
 
-function showFail(cs){
+function showFail(cs,div,col){
   const yr=new Date().getFullYear();
-  const w=window.open('','_blank','width=720,height=500');
-  if(!w){alert('Please allow popups for this site to see the result card.');return null;}
-  w.document.write('<!DOCTYPE html><html><head><title>RAM Exam Result</title>'
+  const w=window.open('','_blank','width=720,height=460');
+  w.document.write('<!DOCTYPE html><html><head><title>RAM Result</title>'
     +'<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>'
     +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#04070f;color:#e8f4ff;font-family:"Share Tech Mono",monospace;padding:40px;}'
-    +'#card{background:#04070f;background-image:linear-gradient(rgba(232,64,64,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(232,64,64,0.02) 1px,transparent 1px);background-size:40px 40px;border:1px solid rgba(232,64,64,0.25);padding:36px;max-width:620px;margin:0 auto;position:relative;}'
-    +'#card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#e84040,#ff6060,#e84040);}'
+    +'#card{background:#04070f;border:1px solid rgba(232,64,64,0.25);padding:36px;max-width:620px;margin:0 auto;position:relative;}'
+    +'#card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#e84040;}'
     +'.tag{font-size:9px;letter-spacing:0.3em;color:#e84040;text-transform:uppercase;margin-bottom:14px;}'
     +'.title{font-family:"Barlow Condensed",sans-serif;font-size:52px;font-weight:700;text-transform:uppercase;color:#e84040;line-height:1;margin-bottom:6px;}'
     +'.sub{font-size:11px;color:#4a7aaa;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:28px;}'
-    +'.div1{height:1px;background:rgba(232,64,64,0.2);margin:20px 0;}'
     +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:20px;}'
-    +'.field{background:#091220;border:1px solid rgba(232,64,64,0.1);padding:14px 16px;}'
-    +'.fl{font-size:8px;letter-spacing:0.25em;color:#3a3040;text-transform:uppercase;margin-bottom:5px;}'
-    +'.fv{font-size:15px;color:#e8f4ff;} .r{color:#e84040;} .c{color:#00c8ff;} .d{color:#60c8ff;}'
-    +'.seal{text-align:center;padding:20px;background:#060c18;border:1px solid rgba(232,64,64,0.1);margin-bottom:20px;}'
-    +'.si{font-size:32px;margin-bottom:8px;} .st{font-size:10px;letter-spacing:0.18em;color:#3a2020;text-transform:uppercase;line-height:2;}'
-    +'.fb{display:flex;justify-content:space-between;} .ft{font-size:9px;color:#2a1a1a;letter-spacing:0.15em;text-transform:uppercase;}'
+    +'.field{background:#091220;padding:14px 16px;} .fl{font-size:8px;letter-spacing:0.25em;color:#3a1a1a;text-transform:uppercase;margin-bottom:5px;}'
+    +'.fv{font-size:15px;color:#e8f4ff;} .r{color:#e84040;} .c{color:#00c8ff;} .d{color:'+col+';}'
+    +'.seal{text-align:center;padding:20px;background:#060c18;margin-bottom:20px;}'
+    +'.si{font-size:32px;margin-bottom:8px;} .st{font-size:10px;letter-spacing:0.18em;color:#3a1010;text-transform:uppercase;line-height:2;}'
+    +'.fb{display:flex;justify-content:space-between;} .ft{font-size:9px;color:#2a1010;letter-spacing:0.15em;text-transform:uppercase;}'
     +'.bw{max-width:620px;margin:20px auto 0;}'
     +'.btn{border:none;font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:11px 20px;cursor:pointer;width:100%;background:#e84040;color:#04070f;}'
-    +'.db{max-width:620px;margin:16px auto 0;background:#060c18;border:1px solid rgba(232,64,64,0.15);border-left:3px solid #e84040;padding:20px;}'
+    +'.db{max-width:620px;margin:16px auto 0;background:#060c18;border-left:3px solid #e84040;padding:20px;}'
     +'.dl{font-size:9px;letter-spacing:0.2em;color:#e84040;text-transform:uppercase;margin-bottom:12px;}'
-    +'.dm{font-size:12px;color:#8ab8d8;line-height:2;white-space:pre-line;}</style></head><body>'
-    +'<div id="card">'
-    +'<div class="tag">&#9001; RAM Space Industries &#xB7; Second Fleet Academy &#xB7; Official Record</div>'
+    +'.dm{font-size:12px;color:#8ab8d8;line-height:2;white-space:pre-line;}'
+    +'</style></head><body>'
+    +'<div id="card"><div class="tag">&#9001; RAM Space Industries &#xB7; Second Fleet Academy &#xB7; Official Record</div>'
     +'<div class="title">Exam Not<br>Passed</div>'
-    +'<div class="sub">Recruit to Trainee &#xB7; '+DIVISION+' Division Examination</div>'
-    +'<div class="div1"></div>'
+    +'<div class="sub">Recruit to Trainee &#xB7; '+div+' Division</div>'
     +'<div class="grid">'
     +'<div class="field"><div class="fl">Callsign</div><div class="fv c">'+cs+'</div></div>'
-    +'<div class="field"><div class="fl">Division</div><div class="fv d">'+DIVISION+'</div></div>'
+    +'<div class="field"><div class="fl">Division</div><div class="fv d">'+div+'</div></div>'
     +'<div class="field"><div class="fl">Result</div><div class="fv r">Not Passed</div></div>'
     +'<div class="field"><div class="fl">Reviewed By</div><div class="fv" style="font-size:12px;">CAPTAINRAM - Admiral</div></div>'
     +'</div>'
     +'<div class="seal"><div class="si">&#9001;</div>'
-    +'<div class="st">Review Academy materials, attend training ops,<br>and retake the exam when ready.<br>RAM Space Industries &#xB7; Founded in the Verse</div></div>'
-    +'<div class="fb"><div class="ft">Second Fleet Academy &#xB7; '+yr+'</div><div class="ft">'+EXAM_ID+'</div></div>'
+    +'<div class="st">Review '+div+' division procedures and speak to your Instructor.<br>Retake when you are ready.<br>RAM Space Industries &#xB7; Founded in the Verse</div></div>'
+    +'<div class="fb"><div class="ft">Second Fleet Academy &#xB7; '+yr+'</div><div class="ft">RHL-ACM-2956-D</div></div>'
     +'</div>'
     +'<div class="bw"><button class="btn" id="bcp" onclick="cp()">Copy Discord Message</button></div>'
     +'<div class="db"><div class="dl">Discord Message</div>'
-    +'<div class="dm" id="dm">RAM SPACE INDUSTRIES - ACADEMY EXAM RESULT\n\nCallsign: '+cs+'\nExam: Recruit to Trainee - '+DIVISION+' Division\nResult: NOT PASSED\nReviewed By: CAPTAINRAM - Admiral\n\n'+cs+', your Recruit to Trainee '+DIVISION+' Division exam has been reviewed by the Admiral. Your submission has not met the standard required for promotion at this time.\n\nYou are encouraged to:\n- Review the '+DIVISION+' division procedures and game mechanics\n- Attend your next training op\n- Speak to your Instructor for guidance\n- Retake the exam when you feel ready\n\nRAM Space Industries - Founded in the Verse\n'+EXAM_ID+'</div></div>'
-    +'<script>function cp(){navigator.clipboard.writeText(document.getElementById("dm").innerText).then(()=>{document.getElementById("bcp").textContent="Copied!";setTimeout(()=>document.getElementById("bcp").textContent="Copy Discord Message",2000);}); }'
-    +'<\/script></body></html>');
-  w.document.close();
-  return w;
+    +'<div class="dm" id="dm">RAM SPACE INDUSTRIES - ACADEMY EXAM RESULT\n\nCallsign: '+cs+'\nExam: Recruit to Trainee - '+div+' Division\nResult: NOT PASSED\nReviewed By: CAPTAINRAM - Admiral\n\n'+cs+', your Recruit to Trainee '+div+' Division exam has been reviewed. Your submission has not met the standard required for promotion at this time.\n\nYou are encouraged to:\n- Review '+div+' division procedures and game mechanics\n- Attend your next training op\n- Speak to your Instructor for guidance\n- Retake when you feel ready\n\nRAM Space Industries - Founded in the Verse\nRHL-ACM-2956-D</div></div>'
+    +'<script>function cp(){navigator.clipboard.writeText(document.getElementById("dm").innerText).then(()=>{document.getElementById("bcp").textContent="Copied!";setTimeout(()=>document.getElementById("bcp").textContent="Copy Discord Message",2000);});}<\/script></body></html>');w.document.close();
 }
 </script>
 </body>
